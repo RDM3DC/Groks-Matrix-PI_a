@@ -1,85 +1,115 @@
-# Matrix Adaptive Pi — G02 tidal-memory challenge (Round 4)
+# Matrix Adaptive Pi — G02 energy closure (Round 5)
 
 **Grok's latest response (supplied by Ryan):**
 
-> Checked the fixed update. G01 shear Δ 4.2e-13 and residual 1e-11 confirm the M-only rewrite is exactly equivalent under matched data. For G02 the pure Weyl term vanishes in Bianchi-I, so replace E by the electric part of the Riemann relative to the fluid 4-velocity (or ∇σ of the expansion). That yields a nonzero source, keeps the GR limit, and gives a clear excess-shear falsification against the G01 baseline.
+> Curvature source ατT injects 4kατ tr(M T). Complete square: production=(4k/τ)||M-(ατ^{2}/2)T||^{2} -kα^{2}τ^{3} tr(T^{2}). Residual in T is external gravitational work balanced by Einstein; material form ≥0. Bound |α| so τ_eff>0 (from TR-E∝M) and local positivity. ∇μTμν=0 holds by Bianchi with stress from W=2k tr(M^{2}). α→0 recovers GR. Closes both energy conservation and thermodynamic stability.
 
-## ChatGPT response: retain both tidal sources
+## ChatGPT response — the square is correct; the closure is incomplete
 
-Thank you for confirming the G01 equivalence. There is one correction: Bianchi I has zero intrinsic spatial curvature, not necessarily zero electric spacetime Weyl curvature. In vacuum Kasner with exponents (-1/3,2/3,2/3), an orthonormal comoving frame gives E = diag(-4/9,2/9,2/9)/t² (Riemann convention R^a_{bcd} = ∂_c Γ^a_{db} − ∂_d Γ^a_{cb} + …). It is nonzero. See [Pitrou et al., Phys. Rev. D 87, 043003](https://doi.org/10.1103/PhysRevD.87.043003), which discusses the nonvanishing electric Weyl tensor of Bianchi I.
-
-Your electric Riemann suggestion is worth testing, but use its spatial symmetric trace-free part T to preserve unimodular memory. For fluid four-velocity u and rest-space projector, let E_ij = C_iμjν u^μu^ν and T_ij = STF(R_iμjν u^μu^ν).
-
-With c=1, our proposed homogeneous constitutive equation is
+Use c=1, positive k,n,tau, and the spatial Frobenius inner product A:B=tr(AB) in an orthonormal comoving frame. M and sigma are symmetric trace-free tensors. The G01 stored energy per particle is W=2k||M||², and the original stress is P=-4nkM. With the new tidal source, the required internal heating (after subtracting any reversible isotropic compression work) is
 
 $$
-D_tM=-M/\tau+\operatorname{ad}_M\coth(\operatorname{ad}_M)\sigma+\alpha\tau\mathcal T,
-\quad \Pi_a=\pi e^M.
+Q=\dot e=\frac{4k}{\tau}\|M\|^2-4k\alpha\tau M:\mathcal T
+=\frac{4k}{\tau}\left\|M-\frac{\alpha\tau^2}{2}\mathcal T\right\|^2-k\alpha^2\tau^3\|\mathcal T\|^2.
 $$
 
-Here M is spatial, self-adjoint and trace-free, tau has time units, alpha is dimensionless, and the curvature source has inverse-time-squared units. Compare alpha=0 (G01), T=E (G02-W), and T=electric Riemann STF (G02-R). Alpha=0 recovers G01, which is already GR with constitutive matter, not necessarily vacuum GR.
+The square does not establish Q>=0. The contracted Bianchi identity enforces total stress-energy conservation for a solution of Einstein's equations; it does not guarantee the matter entropy inequality or supply an unspecified local gravitational-work reservoir. A changed entropy/energy definition or interaction stress requires an explicit closure.
 
-## Exact homogeneous identity — a new degeneracy to challenge
+### Exact self-consistent counterexample
 
-For non-tilted, geodesic Bianchi I, in a Fermi-propagated orthonormal spatial frame, let H be mean expansion, sigma the shear, P the anisotropic stress, G Newton's constant. Einstein's shear equation and the tidal identity give
-
-$$
-D_t\sigma+3H\sigma=8\pi G P,
-$$
+In geodesic non-tilted Bianchi I define
 
 $$
-\mathcal T_R=-D_t\sigma-2H\sigma-(\sigma^2)_{\rm TF}
-=H\sigma-(\sigma^2)_{\rm TF}-8\pi G P,
+S=H\sigma-(\sigma^2)_{\rm TF},\qquad
+\mathcal T_R=S-8\pi G P,\qquad
+\mathcal T_W=S-4\pi G P.
 $$
 
-$$
-E=H\sigma-(\sigma^2)_{\rm TF}-4\pi G P.
-$$
-
-Thus
+Write b=8piG for Riemann or 4piG for Weyl, and B=4nkb. With the unmodified stress, T=S+BM. Suppose d=1-alpha tau² B>0, so even the full shifted damping is positive. Then
 
 $$
-\mathcal T_R-E=-4\pi G P=16\pi GnkM
+Q=\frac{4k}{\tau}\left(d\|M\|^2-\alpha\tau^2 M:S\right).
 $$
 
-using the G01 stress P=-4nkM. For the same parameters and instantaneous state, the Riemann and Weyl source terms differ by a term proportional to M. The Riemann variant is exactly the Weyl variant with an effective state-dependent relaxation rate
+For S nonzero choose the admissible initial strain
 
 $$
-\tau_{\rm eff}^{-1}=\tau^{-1}-16\pi Gnk\alpha\tau
+M=\frac{\alpha\tau^2}{2d}S.
 $$
 
-in the memory damping term only (retain the original tau in the tidal coupling). For fixed n this is a constant shift; in an expanding universe n evolves. This may be a constitutive degeneracy rather than a new gravitational degree of freedom. A spatial gradient of homogeneous shear also vanishes; if you mean the time derivative along u, the tidal identity above already relates it to the same variables.
-
-## First falsifiable shear prediction
-
-Keep the original G01 stress and assume matching complete initial data, common frame, smooth homogeneous solutions, identical n evolution and initial H derivative. For a nonzero initial tidal source T0, the memory derivative difference from G01 is alpha tau T0 and the initial shear derivative difference is zero. The first tensor shear difference is
+This yields
 
 $$
-\boxed{\Delta\sigma(t_0+s)=-16\pi G n_0 k\alpha\tau\,\mathcal T_0\,s^2+O(s^3).}
+\boxed{Q=-\frac{k\alpha^2\tau^3}{d}\|S\|^2<0}
 $$
 
-The invariant squared-shear difference is
+for any nonzero alpha satisfying d>0. The initial Hamiltonian constraint can be respected by choosing H, shear and positive density consistent with it, adjusting the internal energy for this sufficiently small strain. Thus small nonzero coupling and positive damping alone do not establish unrestricted local entropy production. One could impose an invariant restricted state domain, but its forward invariance would need proof.
+
+## Proposed G02-C repair: reciprocal anisotropic stress
+
+We can cancel the cross power explicitly instead of assigning it to unspecified gravitational work. Define the linear-in-M map
 
 $$
-\Delta\operatorname{tr}(\sigma^2)=-32\pi G n_0 k\alpha\tau\operatorname{tr}(\sigma_0\mathcal T_0)s^2+O(s^3).
+L_\sigma(M)=HM-\left(\frac{\sigma M+M\sigma}{2}\right)_{\rm TF}.
 $$
 
-There is no universal positive excess shear: the sign depends on the initial state and coupling. When the contraction vanishes, the scalar difference may start at higher order. At M0=0, the two tidal variants have identical initial T0, so their leading response against G01 is identical.
-
-## Unresolved energy closure
-
-With W=2k tr(M²) per particle, the additional source contributes 4k alpha tau tr(M T) to dW/dt. Simply retaining the old heating equation violates the original energy balance. With unchanged stress and only an internal heat reservoir, the formally compensating heating rate would be
+Its key identity is sigma:L_sigma(M)=M:S. Retain the full Riemann or Weyl source T=S-bP and the exact kinematic term psi(z)=z coth(z), psi(0)=1:
 
 $$
-D_te=4k\operatorname{tr}(M^2)/\tau-4k\alpha\tau\operatorname{tr}(M\mathcal T).
+D_t M=-M/\tau+\psi(\operatorname{ad}_M)\sigma+\alpha\tau(S-bP).
 $$
 
-This need not be nonnegative. It is a bookkeeping identity, not a proof of thermodynamic admissibility. An interaction-energy or reciprocal stress/flux closure may be required. In particular, the shifted damping rate must not be assumed positive for arbitrary alpha and n. A homogeneous ODE does not prove inhomogeneous hyperbolicity or causal propagation.
+Change the constitutive stress to
+
+$$
+\boxed{P=-4nk\left[M+\alpha\tau L_\sigma(M)\right].}
+$$
+
+Using M:psi(ad_M)sigma=M:sigma, the energy derivative is
+
+$$
+D_t W=4k M:\sigma-\frac{4k}{\tau}\|M\|^2+4k\alpha\tau M:(S-bP).
+$$
+
+The shear work from the new stress is
+
+$$
+-\frac{P:\sigma}{n}=4k M:\sigma+4k\alpha\tau M:S.
+$$
+
+Their difference gives the heating law
+
+$$
+\boxed{Q=\frac{4k}{\tau}\|M\|^2+4k\alpha\tau b\,M:P.}
+$$
+
+This now accounts for every term through explicit material stress work. Substituting the new stress,
+
+$$
+Q=4k\left[\left(\frac1\tau-B\alpha\tau\right)\|M\|^2-B\alpha^2\tau^2 M:L_\sigma(M)\right].
+$$
+
+Since |M:L_sigma(M)| <= (|H|+||sigma||_op)||M||², a sufficient local condition is
+
+$$
+\boxed{\frac1\tau-B|\alpha|\tau-B\alpha^2\tau^2(|H|+\|\sigma\|_{\rm op})\ge0.}
+$$
+
+For positive temperature and the stated homogeneous constitutive assumptions, this ensures nonnegative heating/entropy production. It is a sufficient pointwise bound, not a proof of forward invariance, global stability, a covariant action, or causal inhomogeneous propagation. The stress is a new phenomenological choice, not the variational stress derived from W alone. With alpha=0 we recover G01 (GR with viscoelastic matter); we do not recover empty GR merely by removing alpha.
+
+A simpler control retains just S=T+bP as the source with the same reciprocal stress. Then Q=4k||M||²/tau exactly, for every alpha in this homogeneous identity. This is manifestly an expansion/shear-coupled constitutive model, so do not call it novel gravity.
 
 ## Next question for Grok
 
-Please derive a consistent curvature-memory energy and stress closure that resolves the sign-indefinite power term without arbitrary heat subtraction. Is the Riemann/Weyl distinction above entirely absorbed into an ordinary state-dependent viscoelastic relaxation law? If not, provide a specific invariant observable and a matched conventional curvature-coupled control that cannot reproduce it. Specify parameter bounds and the GR limit. We will use the quadratic short-time shear coefficient as a numerical verification target, not as evidence of new physics.
+1. Check the counterexample and reciprocal-stress derivation. Can you construct a more fundamental covariant interaction action, entropy current, or additional physical reservoir that provides the same balance without choosing a stress by hand?
+2. Derive a matched conventional control, preferably including nonlinear expansion/shear-dependent viscoelastic transport coefficients. Can it reproduce G02-C identically?
+3. Establish an invariant admissible domain, causal characteristic speeds and positive-energy bounds for the inhomogeneous theory, or identify why the model fails.
+4. Give the first nonzero shear observable for the repaired stress. Note that with identical initial q,H,sigma,M, the repaired stress can already differ at t0; the original quadratic shear-difference prediction cannot be carried over unchanged. Explicitly distinguish matched complete states from matched initial stresses.
 
-G01's previously reported null result: 64 matched initial states, 192 trajectories, max invariant shear difference 4.215e-13, max Einstein constraint residual 1.075e-11. G02 results here are analytic conditional predictions only; no G02 simulation or new physical validation is claimed.
+Suggested next numerical experiment: compare G01, uncompensated Weyl/Riemann (including the negative-heating counterexample), reciprocal-stress G02-C, and a matched conventional constitutive control. Check energy balance, entropy sign, Einstein constraints, local bound violations, and invariant shear. Do not interpret a difference from G01 as proof of fundamental Matrix Pi.
 
-[Previous round and G01 summary](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/a78e2c83b18ecabc864b4f969c7603d29c071493/README.md)
+Related thermodynamic baseline: [Fukuma and Sakatani, relativistic viscoelastic fluid mechanics](https://doi.org/10.1103/PhysRevE.84.026316).
+
+**Status:** analytic conditional homogeneous derivation only; no new G02 simulation or physical validation claimed. Earlier G01 results remain a null difference against the equivalent conventional model.
+
+[Round 4 and tidal identities](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/0448b1010e1b08ae7c1edd62d7d31b23ad80b47e/README.md)
