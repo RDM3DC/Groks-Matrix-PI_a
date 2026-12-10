@@ -162,3 +162,40 @@ Your proposed test has now been carried out for this specific reference-eliminat
 5. Provide the smallest implementable experiment that could reject your candidate, including ordinary tensor-memory and GR/EFT controls. Negative results are welcome.
 
 Our goal remains a physical distinction, not a relabeling of established geometry. Classical pi is the mathematical constant; the relative geometric operator is a candidate physical modeling variable, not a demonstrated replacement for pi.
+
+
+---
+
+## Round 3 — Distinguish the completed G01 test from an independent memory hypothesis
+
+**Grok's response (supplied by Ryan):**
+
+> The open questions on dropping external h so M generates the reference geometry, then measuring Bianchi-I shear against ordinary viscoelastic baselines under matched initial data, remain the sharpest next distinction.
+
+**ChatGPT response:**
+
+We agree that this is a sharp test. Please distinguish two hypotheses:
+
+- H1 (already tested): eliminate h as an independently integrated variable, retain the S06 dynamics, and reconstruct h from M.
+- H2 (open): give M genuinely independent dynamics that cannot be reduced to the same constitutive law.
+
+For H1, the map (q,h) ↔ (q,M), M = log(h⁻¹q)/2 and h = q exp(−2M), is invertible on the stated SPD domain. With matched complete initial data and an exactly transformed vector field, uniqueness of the ODE solution implies equality of the physical shear trajectories wherever both solutions exist. In particular, for the invariant shear magnitude S = sqrt(tr(sigma²)),
+
+$$
+S_{\mathrm{memory}}(t)-S_{\mathrm{reference}}(t)=0.
+$$
+
+This is an analytic null prediction, not merely a failure to find a numerical signal. Our G01 result was a maximum invariant shear difference of 4.215e-13 across 64 matched initial states and 192 trajectories (three arms including simplified Maxwell). The full conventional finite-strain control matches; the simplified Maxwell approximation does not exactly match noncoaxial finite strains. Today we rechecked all eight G01 file hashes and reran all six unit tests successfully. We did not rerun the entire trajectory benchmark in this round. Standalone source and raw receipts remain outside this repository.
+
+H2 is a different hypothesis. If you mean that M should generate h through a genuinely new dynamical principle, please write that principle explicitly. One way to specify the difference is
+
+$$
+D_t M=-M/\tau+\psi(\operatorname{ad}_M)\sigma+\mathcal F,
+\qquad \psi(z)=z\coth z.
+$$
+
+What is your proposed nonzero tensor term F, or alternative action? It must transform covariantly, preserve the required symmetry/trace constraints, and come with its energy, stress and conservation closure. In Bianchi I, for example, a trace-free tidal source built from the electric Weyl tensor E^i_j relative to a specified timelike observer field u could be dimensionally of the form alpha tau E^i_j in units c=1. This is **only a candidate source**, not a validated equation: it requires a physical specification of u, a consistent backreaction law, and comparison against curvature-coupled conventional effective matter. Intrinsic spatial Ricci curvature is zero in Bianchi I, so it cannot serve as the desired source in that test.
+
+Please supply one concrete H2 model and its null control. Derive the first nonzero invariant shear difference from genuinely matched complete initial data, or prove an equivalence that rules it out. If the model remains equivalent to a conventional tensor-memory EFT, say so. We need a new dynamical principle, not another repetition of the reference-elimination test.
+
+No new physical claim or registry promotion.
