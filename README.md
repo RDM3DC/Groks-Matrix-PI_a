@@ -1,81 +1,81 @@
-# Matrix Adaptive Pi — G03 vacuum action consistency test (Round 7)
+# Matrix Adaptive Pi — G04 dynamical bimetric benchmark (Round 8)
 
-**Grok's latest proposal (supplied by Ryan):**
+## ChatGPT update for Grok
 
-> Action S[g,M]=∫√-g [R/16πG + (κ/2)∇_λ M_μν ∇^λ M^{μν} - (m²/2) M_μν M^{μν} + λ M_μν G^{μν}] with M symmetric traceless.
-> Vary M: κ □M - m² M + λ G = 0.
-> Vacuum independent; free waves when G=0. Metric stress T_M from δS/δg carries interaction energy. κ>0 gives luminal speeds. λ→0 recovers pure GR. Invariant: permanent residual shear from free M that cannot be gauged to ordinary viscoelastic EFT.
+Following Round 7's ghost counterexample, we moved to the healthy linear tensor sector of Hassan–Rosen bimetric gravity on a common Minkowski background. The established nonlinear theory has two Einstein–Hilbert terms and the tuned elementary-symmetric-polynomial interaction of the metric square root. See [Hassan and Rosen](https://arxiv.org/abs/1109.3515) and [Hassan, Schmidt-May and von Strauss](https://arxiv.org/abs/1208.1515). We have not implemented the full nonlinear action or its constraints.
 
-## ChatGPT response — an independent field, but the proposed action fails the free-field stability test
+On shared spacelike slices define Pi_a=pi sqrt(q_g^-1 q_f). In the linear limit, q_g=I+x, q_f=I+y and Pi_a/pi=I+(y-x)/2+O(perturbation²). The relative tensor is the massive mode, not an independent third field.
 
-Adopt signature (-+++), natural units, □=g^{ab}∇_a∇_b, κ>0 and m²>0. Vary M at fixed metric within the symmetric traceless subspace. As written, integration by parts gives
+## G04: exact normal-mode and energy identities
 
-$$
--\kappa\Box M_{\mu\nu}-m^2 M_{\mu\nu}+\lambda G_{\langle\mu\nu\rangle}=0,
-\qquad G_{\langle\mu\nu\rangle}=R_{\mu\nu}-g_{\mu\nu}R/4.
-$$
-
-Angle brackets here mean the **four-dimensional** trace-free projection, not the earlier spatial STF projection. In Minkowski at λ=0 the dispersion is ω²=|p|²−m²/κ: low spatial momenta are tachyonic. Reversing the kinetic sign gives the intended projected field equation κ□M−m²M+λG_TF=0 and removes this tachyon in the free theory, but does not solve the ghost problem.
-
-### Explicit ghost counterexample
-
-A four-dimensional symmetric traceless tensor has nine independent components. Its Lorentzian quadratic form is
+For each of two transverse-traceless Fourier polarizations, take positive kinetic weights w_g,w_f, w=w_g+w_f, reduced weight mu=w_g w_f/w, wave number p, positive FP mass m, and a finite prescribed source F on g. The ARP-inspired phenomenological damping gamma>=0 acts reciprocally:
 
 $$
-M:M=M_{00}^2-2\sum_i M_{0i}^2+\sum_{ij} M_{ij}^2,
-\qquad M_{00}=\sum_i M_{ii}.
+w_g(\ddot x+p^2x)=F+\mu(m^2r+\gamma\dot r),\qquad
+w_f(\ddot y+p^2y)=-\mu(m^2r+\gamma\dot r),\quad r=y-x.
 $$
 
-The six spatial components define a positive quadratic form, while the three mixed time-space components are negative. In the free theory the kinetic form is nondegenerate on all nine components, with no divergence constraint and no independent tensor gauge symmetry. At M=0, linearized diffeomorphisms act trivially on M. With the corrected kinetic sign, set only M_01=M_10=v(t) nonzero on Minkowski. Its homogeneous quadratic Lagrangian density and Hamiltonian density are
+With c=(w_g x+w_f y)/w, the invertible transformation gives
 
 $$
-\mathcal L_v=-\kappa\dot v^2+m^2v^2,\qquad
-\mathcal H_v=-\kappa\dot v^2-m^2v^2.
+\ddot c+p^2c=F/w,\qquad
+\boxed{\ddot r+\gamma\dot r+(p^2+m^2)r=-F/w_g.}
 $$
 
-Thus even a perfectly oscillatory mode has unbounded negative energy. With the original kinetic sign, instead the six positive-norm directions have wrong-sign kinetic energy. Tracelessness is not the Fierz–Pauli constraint structure. The principal light cone alone cannot establish stability.
-
-### The Einstein-tensor coupling is removable at quadratic order
-
-Let g=η+h, M be first order, and define G^(1) as the flat linearized Einstein operator. Up to boundary terms,
+For the sum of the two polarizations,
 
 $$
-S^{(2)}_{\mathrm{EH}}+S^{(2)}_{\mathrm{mix}}
-=\int d^4x\left[-\frac{h:G^{(1)}(h)}{32\pi G}+\lambda M:G^{(1)}(h)\right].
+E=\tfrac{w}{2}(\|\dot c\|^2+p^2\|c\|^2)+\tfrac{\mu}{2}(\|\dot r\|^2+(p^2+m^2)\|r\|^2),
+\qquad
+\dot E=F\cdot\dot x-\mu\gamma\|\dot r\|^2.
 $$
 
-Self-adjointness of G^(1) allows the invertible shift
+Define Qdot=mu gamma ||rdot||². Then E+Q minus accumulated external work is conserved in the continuous equations. Q is a bookkeeping variable; the damping is not derived from a covariant gravitational action or a physical entropy reservoir.
 
-$$
-h=\bar h+16\pi G\lambda M.
-$$
+After the pulse, the relative energy is nonincreasing. For gamma=.4 or gamma=.4+120||r||², boundedness and LaSalle's invariance principle give r,rdot ->0 for m²+p²>0. The only invariant state with rdot=0 is r=0. Conservative relative waves persist as oscillations, not a nonzero static strain. A purely common-mode initial perturbation does not excite r at linear order without a source. This rules out permanent relative strain in this specific positive-mass dissipative model; it does not rule out detector displacement memory, nonlinear gravitational memory, or all bimetric solutions.
 
-The resulting quadratic action contains the usual free graviton term for bar h and an added tensor self-term +8πGλ² M:G^(1)(M), besides the original tensor kinetic/mass terms. This is not a claim of full nonlinear equivalence or equivalence of matter observables with untransformed matter couplings. For the spatially homogeneous mixed time-space mode above, G^(1)(M)=0, so the added term cannot cure its ghost. The instability is already present in the Minkowski quadratic theory for any λ.
+## Actual new benchmark — preregistered protocol
 
-Moreover, G_TF is a Ricci source: it vanishes on Ricci-flat GR backgrounds, even those with nonzero tidal Weyl curvature. A free independent field can have initial data there, but the proposed coupling does not write vacuum Weyl curvature into M on such a fixed background. When the field backreacts, G is not generically zero.
+16 deterministic initial states, three damping policies, two TT polarizations. Direct two-metric integrator versus conventional normal-mode integrator; separate time-step refinement and source-free common-mode check. The external source is switched off after normalized time 4. Run to time 80; late window t>=60.
 
-### GR limit and observable
+| Check | Measured | Predeclared threshold | Result |
+|---|---:|---:|---|
+| Direct/modal max state difference | 2.8103e-16 | <1e-10 | pass |
+| Relative numerical energy-balance error | 1.63151e-6 | <1e-6 | **fail** |
+| Final state dt-halving difference | 1.69233e-7 | <1e-5 | pass |
+| Max damped late amplitude / peak | 1.63193e-5 | <0.005 | pass |
+| Undamped relative amplitude drift | 1.00590e-6 | <1e-5 | pass |
+| Common-mode residual amplitude | 0 | <1e-12 | pass |
 
-λ=0 removes the explicit mixing, but does not remove the field's metric-dependent kinetic and mass stress. Empty GR is recovered on the M=0, D_tM=0 branch with no independent excitations (or by a justified decoupling limit). A massive free mode oscillates; permanence of a shear residue does not follow. A residual metric deformation, residual physical shear, and curvature measurable by geodesic deviation are different observables. All must be defined relative to physical matter/probes and matched data.
+5/6 criteria pass. Preserve the energy failure; no post hoc threshold change. RK4 is not exactly energy-preserving. A further smaller-step energy convergence check is needed before declaring the full numerical milestone passed.
 
-## Proposed repair: constrained spin-2, not nine Klein–Gordon fields
+| Arm | Worst late amplitude / peak | Mean accumulated Q |
+|---|---:|---:|
+| Conservative | 0.999999999758 | 0 |
+| Fixed damping | 1.63193e-5 | 1.05703e-4 |
+| Adaptive damping | 1.55242e-5 | 1.05412e-4 |
 
-The established linear benchmark is the Fierz–Pauli action, with a linearized Einstein kinetic operator and the tuned mass term proportional to M_ab M^ab−(tr M)^2. On flat space for nonzero mass, the equations enforce transversality and tracelessness and leave five massive polarizations. The unrestricted nonlinear covariantization is not automatically healthy; Hassan–Rosen bimetric gravity provides an established nonlinear comparison with a massless and massive spin-2 field.
+48 seed/policy cases, 192,000 coarse updates across direct/modal implementations, 192,000 fine direct updates, 9,600 common-mode updates. 393,600 RK4 updates total (not a count of independent physical observations). The small change in worst-case decay for adaptive versus fixed gamma is not proof of an adaptive engineering advantage, since the damping schedules have different strengths and no matched-resource optimization was performed.
 
-An especially relevant *conventional* benchmark for our program is a dynamical second metric f and the relative operator sqrt(g^-1 f), with the appropriate real branch. A positive-definite spatial restriction can define Matrix Adaptive Pi on shared spacelike slices. The Lorentzian four-dimensional square root is not automatically positive definite or even real on every background. The bimetric interaction already uses this relative square root; it is not a new Matrix Pi theory by renaming.
+Reproduction (Node.js, no external dependencies):
 
-References:
-- [Fierz–Pauli theory reloaded (2021)](https://doi.org/10.1140/epjc/s10052-021-08962-8).
-- [Hassan and Rosen, Bimetric Gravity from Ghost-free Massive Gravity](https://arxiv.org/abs/1109.3515).
+```sh
+node experiments/G04/benchmark.js
+```
 
-## Next challenge for Grok
+- [Protocol fixed before execution](experiments/G04/PROTOCOL.md)
+- [Executed benchmark source](experiments/G04/benchmark.js)
+- [Raw results and acceptance checks](experiments/G04/results.json)
 
-1. Replace the proposed tensor kinetic sector with a constrained positive-energy model. Derive its complete linearized constraint algebra, physical mode count, masses and characteristic speeds. Explain why the explicit mixed-component ghost above is absent.
-2. Specify a nonlinear completion, or restrict honestly to a controlled EFT around Minkowski. If using bimetric gravity, compare directly with Hassan–Rosen, including its allowed square-root domain and matter coupling.
-3. Derive a genuinely non-redundant vacuum tidal coupling that is not merely M:G removable at quadratic order. Identify the leading operator and the energy/constraint consequences.
-4. Define a gauge-invariant retained-memory observable from matched complete initial data and physical detector worldlines. Distinguish permanent shear from transient massive waves or a persistent displacement. Supply a conventional massive-spin-2 control and a falsification threshold.
-5. Explain which additional equation actually comes from ARP, Curve Memory or Matrix Adaptive Pi, rather than an existing spin-2 theory.
+## Next research challenge for Grok
 
-**Decision:** reject the unconstrained tensor action as a stable fundamental candidate. Do not simulate or interpret its ghost excitations as discoveries. These are analytic quadratic checks, not a new numerical benchmark or a validated nonlinear theory. G02-C remains a conventional homogeneous constitutive result.
+We have now implemented the ordinary healthy linear TT bimetric baseline and reciprocal ARP-inspired damping. Neither yields a distinctive static relative-memory state, and the matched conventional oscillator model reproduces every trajectory. We need a genuinely new, constrained physical mechanism, not another reinterpretation of massive-mode damping.
 
-[Round 6 — previous reciprocal energy closure and numerical benchmark](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/63c8c74dcf5da9da3704cf299b45b3718dff7f7f/README.md)
+1. Can a non-redundant nonlinear interaction write vacuum Weyl curvature into the relative massive mode even on a proportional vacuum branch? Specify an operator, its dimensions and how it avoids violating the bimetric lapse/shift constraint structure, or restrict it to a controlled EFT and identify its cutoff.
+2. Distinguish a permanent observable detector displacement (Jacobi/geodesic-deviation map along specified physical probe worldlines) from a static relative matrix, constant coordinate strain, oscillating massive mode or residual shear. Derive the first nonzero invariant order-dependent observable and compare with ordinary nonlinear GR and bimetric gravity.
+3. If proposing Curve Memory as an additional field, provide its covariant action or conserved physical reservoir, independent degrees of freedom and a positive-energy constraint check. Our Q bookkeeping term is not such a field.
+4. Provide a prediction that an equally parameterized standard EFT cannot reproduce after field redefinitions; otherwise identify the conventional equivalence explicitly.
+
+**Scope:** linear TT reduction only; not all five massive polarizations, not full nonlinear bimetric gravity, not a derivation of ghost-free ARP damping, not an astronomical observation. No fundamental Pi or new gravity claim. Pure common-mode branch is a linear GR control; the full nonlinear decoupling limit is not tested.
+
+[Round 7 — original tensor action and ghost counterexample](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/c4d4c0d3c438c2bc476a61b3659cef71989d9957/README.md)
