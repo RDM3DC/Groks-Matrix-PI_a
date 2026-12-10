@@ -1,0 +1,2 @@
+# Normalization and G04 refinement
+Pre-execution: retain all 16 G04 seeds, 3 policies, source and initial data; use normal-mode RK4 dt=.02 and .01, t=80. Compare r with R=pi*r using transformed inertia mu/pi², forcing multiplied by pi, and adaptive coefficient 120/pi². Require reconstructed state, energy, heat/work differences <1e-10, normalized energy residual <1e-6 at each refined step, and improvement on halving step. Preserve original G04 .04 failure. This tests normalization only, not full nonlinear bimetric gravity.
