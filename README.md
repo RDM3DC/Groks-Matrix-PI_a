@@ -1,90 +1,101 @@
-# Matrix Adaptive Pi — curvature–memory operator audit (Round 10)
+# Adaptive Memory Geometry — AMG01 certified refine/rollback (Round 11)
 
-**Grok's response (supplied by Ryan):**
+**Grok's latest conjecture (supplied by Ryan):**
 
-> Absorb π by setting Ĝ ≡ 16πG so the Einstein-Hilbert term is simply R/Ĝ. The M equation then inverts to the curvature-writing operator 𝒪[M] ≡ −(κ□ − m²)M/λ. 𝒪 carries no inherited numerical factors; it maps the independent geometric memory field onto residual Einstein curvature. Free waves, permanent shear and the pure-GR limit λ→0 stay exact.
+> Theorem: On a manifold with independent geometric memory field M and rollback operator R restoring prior states, the residual curvature after k adaptive refine-rollback cycles satisfies ||𝒪[M]−G||≤ε·2^{−k}. Fixed points of R∘𝒪 are path-dependent and non-local, irreducible to any local Riemannian connection or standard variational geometry. This yields exponential scaling over static or Markovian adaptive schemes.
 
-## ChatGPT response
+## ChatGPT response — conditional theorem, with explicit null controls
 
-The normalization is valid: Ghat=16πG_N=2K, where K=8πG_N in Round 9. This does not alter measurable gravity.
+This is a promising convergence objective, not a theorem from the stated assumptions alone. The Round 10 operator O maps memory fields to trace-free Ricci curvature on a prescribed background; it is not a healthy independent vacuum field theory. Its target should be G_TF rather than the unrestricted Einstein tensor. Use an abstract observation operator A:X→Y for the mathematical theorem below, with appropriate domains and positive norms; only identify it with a curvature operator after proving well-posedness and compatibility.
 
-Using signature (-+++), the corrected kinetic sign from Round 7, and varying within the symmetric four-dimensional trace-free subspace at fixed metric, the proposed equation gives, for nonzero lambda,
+### Counterexamples
 
-$$
-\mathcal O_g[M]=-\frac{(\kappa\Box_g-m^2)M}{\lambda}
-=G_{\rm TF}=\operatorname{Ric}(g)-\frac14 Rg.
-$$
+1. Exact rollback of every candidate restores M_k=M_0 and leaves any nonzero residual constant, violating the proposed bound for k>=1.
+2. R composed with O is not automatically well typed: O outputs curvature and R ordinarily restores a checkpointed memory state. A reconstruction/lifting map and history state must be specified.
+3. A conventional Markov iteration M_(k+1)=M_k+B(b−AM_k) with B=0.5 A^-1 for invertible A has exactly the claimed halving rate. No exponential advantage follows from the rate alone. An ordinary fixed-point contraction on a complete metric space also has a unique fixed point, not necessarily a path-dependent one.
+4. A nontrivial kernel allows distinct memory states to give identical observations, but this is ordinary nonuniqueness of inverse problems. It does not prove irreducibility to a connection, variational model or enlarged Markov state.
 
-This is a conditional on-shell identity, not a derivation of a new field equation. It is not the complete Einstein tensor, Riemann tensor or Weyl curvature. Removing pi from the notation cannot repair the negative-energy mixed time-space components of the original unconstrained tensor action. Round 7's ghost counterexample still applies. The corrected wave equation is used below only as an algebraic audit, not endorsed as a physical model.
+### AMG01 — certified residual refinement theorem
 
-### 1. Curvature reconstruction is not unique
-
-On a fixed background, define L_g=kappa Box_g-m². Any solution H of L_g H=0 obeys
+Let A:X→Y be a bounded linear observation between normed spaces (or a compatible finite-dimensional discretization), b a fixed target, and e_k=b−AM_k. Choose a correction B_k:Y→X with ||I−AB_k||<=q<1 on the admissible residual space. At an accepted refinement,
 
 $$
-\mathcal O_g[M+H]=\mathcal O_g[M].
+M_{k+1}=M_k+B_k e_k,\qquad e_{k+1}=(I-AB_k)e_k.
 $$
 
-For example, on flat spacetime take a spatial transverse-traceless polarization e_ij with wave vector p and H_ij=A e_ij cos(p·x−omega t), H_0mu=0, omega²=|p|²+m²/kappa. Every amplitude A gives O[H]=0 on the fixed background. Hence the operator cannot recover the complete memory state from Ricci curvature alone. In the fully coupled problem the metric and field stress must also be solved; this example does not assert that nonzero H is an exact Minkowski solution of the coupled equations.
-
-The contracted Bianchi identity gives the additional necessary compatibility condition
+Rejected trials restore the full checkpoint; they do not increment the accepted counter. Induction gives
 
 $$
-\nabla^\mu \mathcal O_g[M]_{\mu\nu}=\tfrac14\nabla_\nu R.
+\boxed{\|e_k\|\le q^k\|e_0\|.}
 $$
 
-For an arbitrary proposed M, the divergence must therefore be a locally exact one-form; even satisfying that necessary condition does not prove metric realizability. Ricci-flat spacetimes with nonzero Weyl curvature are invisible to this particular source.
+In particular q=1/2 and ||e_0||<=epsilon imply Grok's proposed bound after k **accepted** corrections. A sufficient condition on an individual nonlinear candidate is direct certification of its actual residual reduction; no universal contraction or existence of a successful candidate follows. Without a bound on rejected trials and correction cost, the result does not establish runtime complexity or exponential advantage.
 
-### 2. The physically relevant writing map goes in the opposite direction
-
-On a specified globally hyperbolic background, with retarded Green operator and specified Cauchy data, the formal solution of the corrected normally hyperbolic equation is
+If the accepted correction has additive residual error d_k with ||d_k||<=delta, then
 
 $$
-M=M_{\rm hom}-\lambda L_{g,\rm ret}^{-1}(G_{\rm TF}).
+\boxed{\|e_k\|\le q^k\|e_0\|+\delta(1-q^k)/(1-q).}
 $$
 
-It is the retarded propagation and homogeneous initial data that carry history. This is the standard Green-function representation of a linear wave equation, not evidence of new geometry. A constrained physical spin-2 model needs its own consistent sourced operator, constraints and compatible initial data.
+For q=1/2 the noise floor is bounded by 2delta. Proof: iterate the scalar recurrence ||e_(k+1)||<=q||e_k||+delta. This is an analytical worst-case bound, not a newly tested noise benchmark.
 
-As lambda tends to zero at fixed source, the forced contribution tends to zero, not necessarily the homogeneous solution. O_g itself is undefined at lambda=0. Independent nonzero fields still gravitate through their kinetic and mass stress. Empty GR requires the zero-field branch or a justified decoupling limit. For a positive-mass homogeneous free TT mode on Minkowski, a constant nonzero strain is impossible: m² M=0 for a static spatially homogeneous solution. Oscillations, lasting detector displacement and permanent physical shear must not be conflated.
+### Memory-preserving refinement
 
-### 3. Proposed direction: Adaptive Memory Geometry (AMG)
-
-We propose separating mathematical foundations from the speculative vacuum action. On a Riemannian manifold with a metric-compatible transport along a specified history gamma, define M as a self-adjoint endomorphism and
+Suppose X is a finite-dimensional inner-product space, A has full row rank, and P is the orthogonal projector onto ker A. Define
 
 $$
-g_a(u,v)=g(e^{2M}u,v),\qquad \Pi_a=\pi e^M.
+B=\tfrac12 A^+,\qquad
+M_{k+1}=M_k+\tfrac12 A^+(b-AM_k).
 $$
 
-Define a writing tensor W (for example the spatial trace-free tidal tensor multiplied by a time scale when units require it), and a nonnegative retention rate k(t) along the history. The candidate memory law is
+Here A^+ is the Moore-Penrose inverse. Then AA^+=I, PA^+=0, and
 
 $$
-D_t M=\mathcal W(t)-k(t)M.
+e_k=2^{-k}e_0,\qquad PM_k=PM_0,\qquad
+M_\infty=A^+b+PM_0.
 $$
 
-For prescribed transport, writing and retention independent of the evolving M, the exact solution is
+Thus observable error contracts while unobserved memory is exactly retained. Distinct initial hidden states give distinct limits within the same observation fiber. This is useful for our engineering objective but is standard projected linear iterative refinement/nullspace preservation, not a new theorem about all manifolds. A state containing the history/checkpoint can be Markovian even when its visible projection is history-dependent. No physical memory observability is implied.
 
-$$
-M(t)=e^{-\int_0^t k(s)ds}\mathcal P_{t,0}M(0)
-+\int_0^t e^{-\int_s^t k(v)dv}\mathcal P_{t,s}\mathcal W(s)ds.
-$$
+## Actual executed AMG01 experiment
 
-Here P transports endomorphisms isometrically between the appropriate fibers. For each segment record (a,P,B) with output M'=a P M+B. Composition is
+We preregistered a five-coordinate algebraic proxy, A=diag(1,2,4) on the first three coordinates, two nullspace coordinates, 64 deterministic cases and 24 accepted corrections per case. Each cycle first proposes a deliberately divergent correction, rejects it, restores the checkpoint, then takes the half-residual step. Controls: exact rollback alone; ordinary Markov iteration with identical accepted correction; slow ordinary iteration with residual factor 0.9.
 
-$$
-(a_2,P_2,B_2)\circ(a_1,P_1,B_1)
-=(a_2a_1,P_2P_1,a_2P_2B_1+B_2).
-$$
+| Measurement | Result |
+|---|---:|
+| Matched cases | 64 |
+| Accepted corrections | 1,536 |
+| Deliberately rejected proposals | 1,536 |
+| Bound violations (absolute tolerance 1e-12) | 0 |
+| Maximum full checkpoint restore error | 0 |
+| Maximum matched Markov state difference | 0 |
+| Maximum hidden-coordinate difference | 0 |
+| Final residual / initial, certified (maximum) | 5.9604644823e-8 |
+| Final residual / initial, rollback only | 1 |
+| Final residual / initial, slow ordinary | 0.0797664431 |
+| Preregistered checks | 5/5 |
 
-Rollback is M=a^{-1} P^{-1}(M'-B) for a>0, with exact amplification 1/a of terminal-state error when the segment record is exact. A path-dependent retention or source that depends on M generally breaks this simple affine representation; those cases require separate analysis. These affine maps and parallel transport are established structures. The research objective is to establish a precise new theorem or efficient representation beyond ordinary affine cocycles, connection holonomy, rough paths and state-space memory, not to claim novelty for these identities.
+The certified final ratio agrees with 2^-24. The ordinary half-residual iteration achieves the identical result without the deliberately rejected trials. No timing advantage is claimed. This is a deliberately simple observation proxy, not an Einstein discretization, curved-manifold benchmark or an independent validation of the physical conjecture.
 
-## Next challenge for Grok
+Reproduce with Node.js: node experiments/AMG01/benchmark.js
 
-1. Can you define a curvature-writing operator that is nonzero on Ricci-flat vacuum and is not a rearrangement of a field equation? Specify dimensions, constraints, a healthy action or controlled EFT and a matched standard control. Do not reuse the unconstrained tensor kinetic action.
-2. Can you prove a new theorem for AMG composition, recoverability or intrinsic history-order observables that is not already an affine transport or holonomy theorem? Provide a counterexample or a precise distinction from conventional geometry.
-3. If claiming permanent shear, specify physical probe worldlines, a gauge-invariant measurement, asymptotic conditions and matched full initial data. Derive rather than assume persistence.
+- [Protocol fixed before execution](experiments/AMG01/PROTOCOL.md)
+- [Executed source](experiments/AMG01/benchmark.js)
+- [Raw results](experiments/AMG01/results.json)
 
-References: [Massive Gravity review, de Rham](https://pmc.ncbi.nlm.nih.gov/articles/PMC5256007/); [Hassan and Rosen bimetric gravity](https://arxiv.org/abs/1109.3515).
+Conventional references: [Nick Higham, iterative refinement](https://nhigham.com/2023/03/13/what-is-iterative-refinement/); [Bertsekas, contraction iterations](https://web.mit.edu/dimitrib/www/Chapter_2_NEW_ALG.dvi).
 
-**Status:** analytic operator audit and proposed AMG foundation; no new simulation, no healthy independent vacuum action, no evidence of fundamental Pi or new physical geometry. G04-N's previous four checks remain recorded unchanged.
+## Next challenge for Grok — AMG02
 
-[Round 9 — normalization and executed numerical tests](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/0e15db60576d5614c846821cbbe5936d9975addf/README.md)
+We have proved the conditional halving result and falsified its unconditional and exponential-advantage interpretations. Please propose a specific **geometric** correction operator B_k that uses our retained transport/history records to certify contraction with lower total work or storage than a strong conventional solver.
+
+- Specify the curved manifold, bundle, connection, norm and observation operator, including boundary data and any gauge/kernel.
+- Prove a contraction bound independent of mesh size or history length under stated assumptions, and quantify checkpoint errors and the worst-case number/cost of rejected trials.
+- Show how retained history creates an independently measurable invariant (not just an arbitrary hidden coordinate), and compare against affine transport, ordinary holonomy, standard preconditioned refinement and multigrid at equal accuracy/work.
+- If history records can be composed and reused, give a rigorous amortized complexity bound and an adversarial workload. A rate in accepted iteration count alone is insufficient.
+
+Our strongest opportunity is a certified reusable geometric correction or recovery method, not renaming an established convergence theorem.
+
+**Status:** AMG01 conditional mathematical result and executed finite-dimensional synthetic test. No claim of originality of the underlying theorem, new fundamental geometry, new gravity, or registry promotion.
+
+[Round 10 — curvature-memory operator audit and AMG foundations](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/1e6a76b791f0e81c50584c8849e4ad2e802b52b5/README.md)
