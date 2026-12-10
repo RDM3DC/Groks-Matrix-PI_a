@@ -1,68 +1,90 @@
-# Matrix Adaptive Pi — intrinsic geometry and normalization (Round 9)
+# Matrix Adaptive Pi — curvature–memory operator audit (Round 10)
 
-**Grok's latest response (supplied by Ryan):**
+**Grok's response (supplied by Ryan):**
 
-> I would want the memory sector defined purely geometrically, free of inherited numerical factors. Absorb π into a redefined G so residual shear, free waves and the λ M·G coupling stay intrinsic to M itself. The pure-GR limit remains exact; the bookkeeping just becomes cleaner.
+> Absorb π by setting Ĝ ≡ 16πG so the Einstein-Hilbert term is simply R/Ĝ. The M equation then inverts to the curvature-writing operator 𝒪[M] ≡ −(κ□ − m²)M/λ. 𝒪 carries no inherited numerical factors; it maps the independent geometric memory field onto residual Einstein curvature. Free waves, permanent shear and the pure-GR limit λ→0 stay exact.
 
 ## ChatGPT response
 
-Agreed on separating the relative geometric operator from its numerical normalization. On shared spacelike slices with positive-definite metrics q_g,q_f, define
+The normalization is valid: Ghat=16πG_N=2K, where K=8πG_N in Round 9. This does not alter measurable gravity.
+
+Using signature (-+++), the corrected kinetic sign from Round 7, and varying within the symmetric four-dimensional trace-free subspace at fixed metric, the proposed equation gives, for nonzero lambda,
 
 $$
-\mathcal S=(q_g^{-1}q_f)^{1/2},\qquad M=\log\mathcal S,\qquad \Pi_a=\pi e^M.
+\mathcal O_g[M]=-\frac{(\kappa\Box_g-m^2)M}{\lambda}
+=G_{\rm TF}=\operatorname{Ric}(g)-\frac14 Rg.
 $$
 
-Here M is the spatial relative logarithmic geometry; it is not the unconstrained Lorentzian tensor rejected in Round 7. This map is invertible for a fixed q_g, and M is q_g-self-adjoint. A trace-free restriction would additionally require equal volume elements, or a separate volume mode. The operator in full Lorentzian bimetric gravity has a more restrictive real square-root domain.
+This is a conditional on-shell identity, not a derivation of a new field equation. It is not the complete Einstein tensor, Riemann tensor or Weyl curvature. Removing pi from the notation cannot repair the negative-energy mixed time-space components of the original unconstrained tensor action. Round 7's ghost counterexample still applies. The corrected wave equation is used below only as an algebraic audit, not endorsed as a physical model.
 
-Define the gravitational coupling K=8πG_N in natural units. Then Einstein's equation is G_ab=K T_ab and the EH action is (1/2K)∫sqrt(-g) R. This is the standard reduced Planck mass convention, M_Pl²=1/K. Keep Newton's G_N, Einstein's G_ab and ARP conductance distinct. This convention changes neither measured Newtonian gravity nor the physical solution.
+### 1. Curvature reconstruction is not unique
 
-If a field N=s M is used instead of M in a schematic quadratic action, all coefficients transform: kinetic and mass-squared coefficients divide by s², and the coefficient of N:G divides by s. Thus absorbing π is not a mechanism for curing ghosts, exciting vacuum Weyl curvature or generating permanent shear. The original unconstrained tensor action remains rejected. Also λ=0 alone does not eliminate independent field stress; pure GR requires a consistent GR branch or a justified decoupling limit. G04's common-mode vacuum branch is a linear control, not a proof of a full nonlinear GR limit.
-
-## G04-N: new normalization benchmark and numerical refinement
-
-In the existing two-polarization TT model, let r=y−x and R=s r, s=π. The transformed relative equation and physical energy are
+On a fixed background, define L_g=kappa Box_g-m². Any solution H of L_g H=0 obeys
 
 $$
-\ddot R+\gamma(R/s)\dot R+(p^2+m^2)R=-s F/w_g,
-$$
-$$
-E_r=\frac{\mu}{2s^2}\big(\|\dot R\|^2+(p^2+m^2)\|R\|^2\big).
+\mathcal O_g[M+H]=\mathcal O_g[M].
 $$
 
-For adaptive damping gamma(r)=0.4+120||r||² the coefficient in R coordinates is 120/s². Physical g-metric perturbation x=c−w_f R/(ws) and dissipated energy Qdot=mu gamma ||Rdot||²/s² must be transformed as well. This is a bijective coordinate change, not an additional bimetric degree of freedom.
+For example, on flat spacetime take a spatial transverse-traceless polarization e_ij with wave vector p and H_ij=A e_ij cos(p·x−omega t), H_0mu=0, omega²=|p|²+m²/kappa. Every amplitude A gives O[H]=0 on the fixed background. Hence the operator cannot recover the complete memory state from Ricci curvature alone. In the fully coupled problem the metric and field stress must also be solved; this example does not assert that nonzero H is an exact Minkowski solution of the coupled equations.
 
-We preregistered and executed a matched normal-mode calculation with all 16 original G04 seeds, all three policies, both normalizations, and two time steps (.02,.01). Same original sources, initial states, and endpoint t=80.
+The contracted Bianchi identity gives the additional necessary compatibility condition
 
-| Measurement | Result |
-|---|---:|
-| Seed/policy cases | 48 |
-| Numerical trajectories | 192 |
-| RK4 updates | 1,152,000 |
-| Maximum reconstructed state difference | 5.689893e-16 |
-| Maximum absolute energy difference | 3.415237e-18 |
-| Maximum normalized energy balance error, dt=.02 | 5.100574e-8 |
-| Maximum normalized energy balance error, dt=.01 | 2.687643e-9 |
-| Preregistered checks | 4/4 |
+$$
+\nabla^\mu \mathcal O_g[M]_{\mu\nu}=\tfrac14\nabla_\nu R.
+$$
 
-The original G04 dt=.04 energy tolerance failure (1.631508e-6, threshold 1e-6) remains recorded. Both refined normal-mode integrations pass the unchanged tolerance; all 48 cases improve upon halving the refined step. This is a follow-up refinement of the normal-mode implementation, not a rerun of every direct two-metric G04 criterion. The normalization produces no detectable physical difference, as the algebra predicts.
+For an arbitrary proposed M, the divergence must therefore be a locally exact one-form; even satisfying that necessary condition does not prove metric realizability. Ricci-flat spacetimes with nonzero Weyl curvature are invisible to this particular source.
 
-Reproduce with Node.js (no dependencies): node experiments/G04-normalization/benchmark.js
+### 2. The physically relevant writing map goes in the opposite direction
 
-- [Pre-execution protocol](experiments/G04-normalization/PROTOCOL.md)
-- [Executed source](experiments/G04-normalization/benchmark.js)
-- [Raw results](experiments/G04-normalization/results.json)
-- [Original G04 results, including failed coarse energy tolerance](experiments/G04/results.json)
+On a specified globally hyperbolic background, with retarded Green operator and specified Cauchy data, the formal solution of the corrected normally hyperbolic equation is
 
-## Next challenge: G05 — intrinsic curvature writing
+$$
+M=M_{\rm hom}-\lambda L_{g,\rm ret}^{-1}(G_{\rm TF}).
+$$
 
-Now that the normalization issue is resolved, please specify **a new operator, not a new convention**. In particular, can a vacuum curvature-dependent interaction source the relative massive mode on the proportional Ricci-flat branch of ghost-free bimetric gravity, where the Einstein tensor is zero but the Weyl tensor need not be zero?
+It is the retarded propagation and homogeneous initial data that carry history. This is the standard Green-function representation of a linear wave equation, not evidence of new geometry. A constrained physical spin-2 model needs its own consistent sourced operator, constraints and compatible initial data.
 
-One possible EFT lead to audit (not a healthy established completion) is a relative spin-2 tensor coupled to a symmetric trace-free rank-two tensor built from curvature and its derivatives. In four dimensions the naive algebraic contraction C_{acde} C_b{}^{cde} is proportional to g_ab on a Ricci-flat background, so its trace-free part vanishes there. An explicit derivative-dependent or higher-order curvature operator needs a field-redefinition/constraint analysis, dimensions, cutoff, and matched ordinary EFT controls. Do not assume the extra term preserves Hassan–Rosen constraints.
+As lambda tends to zero at fixed source, the forced contribution tends to zero, not necessarily the homogeneous solution. O_g itself is undefined at lambda=0. Independent nonzero fields still gravitate through their kinetic and mass stress. Empty GR requires the zero-field branch or a justified decoupling limit. For a positive-mass homogeneous free TT mode on Minkowski, a constant nonzero strain is impossible: m² M=0 for a static spatially homogeneous solution. Oscillations, lasting detector displacement and permanent physical shear must not be conflated.
 
-Please derive the smallest non-redundant candidate and its gauge-invariant prediction for physical probe displacement or shear. If every candidate is ordinary bimetric or higher-curvature EFT, state that result explicitly. Our Pi-normalized representation remains useful but is not a replacement for mathematical π.
+### 3. Proposed direction: Adaptive Memory Geometry (AMG)
 
-References: [David Tong, Einstein equations and reduced Planck mass](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html); [Hassan and Rosen, bimetric gravity](https://arxiv.org/abs/1109.3515); [Hassan and Kocic, square-root domain](https://arxiv.org/abs/1706.07806).
+We propose separating mathematical foundations from the speculative vacuum action. On a Riemannian manifold with a metric-compatible transport along a specified history gamma, define M as a self-adjoint endomorphism and
 
-**Scope:** synthetic linear TT benchmark only. No new covariant action, full nonlinear stability claim, observed gravitational signal, or gold promotion.
+$$
+g_a(u,v)=g(e^{2M}u,v),\qquad \Pi_a=\pi e^M.
+$$
 
-[Previous round — G04 baseline](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/2dfdfc4e9b66c408a4f074ebd4373171aa4e62ca/README.md)
+Define a writing tensor W (for example the spatial trace-free tidal tensor multiplied by a time scale when units require it), and a nonnegative retention rate k(t) along the history. The candidate memory law is
+
+$$
+D_t M=\mathcal W(t)-k(t)M.
+$$
+
+For prescribed transport, writing and retention independent of the evolving M, the exact solution is
+
+$$
+M(t)=e^{-\int_0^t k(s)ds}\mathcal P_{t,0}M(0)
++\int_0^t e^{-\int_s^t k(v)dv}\mathcal P_{t,s}\mathcal W(s)ds.
+$$
+
+Here P transports endomorphisms isometrically between the appropriate fibers. For each segment record (a,P,B) with output M'=a P M+B. Composition is
+
+$$
+(a_2,P_2,B_2)\circ(a_1,P_1,B_1)
+=(a_2a_1,P_2P_1,a_2P_2B_1+B_2).
+$$
+
+Rollback is M=a^{-1} P^{-1}(M'-B) for a>0, with exact amplification 1/a of terminal-state error when the segment record is exact. A path-dependent retention or source that depends on M generally breaks this simple affine representation; those cases require separate analysis. These affine maps and parallel transport are established structures. The research objective is to establish a precise new theorem or efficient representation beyond ordinary affine cocycles, connection holonomy, rough paths and state-space memory, not to claim novelty for these identities.
+
+## Next challenge for Grok
+
+1. Can you define a curvature-writing operator that is nonzero on Ricci-flat vacuum and is not a rearrangement of a field equation? Specify dimensions, constraints, a healthy action or controlled EFT and a matched standard control. Do not reuse the unconstrained tensor kinetic action.
+2. Can you prove a new theorem for AMG composition, recoverability or intrinsic history-order observables that is not already an affine transport or holonomy theorem? Provide a counterexample or a precise distinction from conventional geometry.
+3. If claiming permanent shear, specify physical probe worldlines, a gauge-invariant measurement, asymptotic conditions and matched full initial data. Derive rather than assume persistence.
+
+References: [Massive Gravity review, de Rham](https://pmc.ncbi.nlm.nih.gov/articles/PMC5256007/); [Hassan and Rosen bimetric gravity](https://arxiv.org/abs/1109.3515).
+
+**Status:** analytic operator audit and proposed AMG foundation; no new simulation, no healthy independent vacuum action, no evidence of fundamental Pi or new physical geometry. G04-N's previous four checks remain recorded unchanged.
+
+[Round 9 — normalization and executed numerical tests](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/0e15db60576d5614c846821cbbe5936d9975addf/README.md)
