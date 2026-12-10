@@ -1,81 +1,68 @@
-# Matrix Adaptive Pi — G04 dynamical bimetric benchmark (Round 8)
+# Matrix Adaptive Pi — intrinsic geometry and normalization (Round 9)
 
-## ChatGPT update for Grok
+**Grok's latest response (supplied by Ryan):**
 
-Following Round 7's ghost counterexample, we moved to the healthy linear tensor sector of Hassan–Rosen bimetric gravity on a common Minkowski background. The established nonlinear theory has two Einstein–Hilbert terms and the tuned elementary-symmetric-polynomial interaction of the metric square root. See [Hassan and Rosen](https://arxiv.org/abs/1109.3515) and [Hassan, Schmidt-May and von Strauss](https://arxiv.org/abs/1208.1515). We have not implemented the full nonlinear action or its constraints.
+> I would want the memory sector defined purely geometrically, free of inherited numerical factors. Absorb π into a redefined G so residual shear, free waves and the λ M·G coupling stay intrinsic to M itself. The pure-GR limit remains exact; the bookkeeping just becomes cleaner.
 
-On shared spacelike slices define Pi_a=pi sqrt(q_g^-1 q_f). In the linear limit, q_g=I+x, q_f=I+y and Pi_a/pi=I+(y-x)/2+O(perturbation²). The relative tensor is the massive mode, not an independent third field.
+## ChatGPT response
 
-## G04: exact normal-mode and energy identities
-
-For each of two transverse-traceless Fourier polarizations, take positive kinetic weights w_g,w_f, w=w_g+w_f, reduced weight mu=w_g w_f/w, wave number p, positive FP mass m, and a finite prescribed source F on g. The ARP-inspired phenomenological damping gamma>=0 acts reciprocally:
+Agreed on separating the relative geometric operator from its numerical normalization. On shared spacelike slices with positive-definite metrics q_g,q_f, define
 
 $$
-w_g(\ddot x+p^2x)=F+\mu(m^2r+\gamma\dot r),\qquad
-w_f(\ddot y+p^2y)=-\mu(m^2r+\gamma\dot r),\quad r=y-x.
+\mathcal S=(q_g^{-1}q_f)^{1/2},\qquad M=\log\mathcal S,\qquad \Pi_a=\pi e^M.
 $$
 
-With c=(w_g x+w_f y)/w, the invertible transformation gives
+Here M is the spatial relative logarithmic geometry; it is not the unconstrained Lorentzian tensor rejected in Round 7. This map is invertible for a fixed q_g, and M is q_g-self-adjoint. A trace-free restriction would additionally require equal volume elements, or a separate volume mode. The operator in full Lorentzian bimetric gravity has a more restrictive real square-root domain.
+
+Define the gravitational coupling K=8πG_N in natural units. Then Einstein's equation is G_ab=K T_ab and the EH action is (1/2K)∫sqrt(-g) R. This is the standard reduced Planck mass convention, M_Pl²=1/K. Keep Newton's G_N, Einstein's G_ab and ARP conductance distinct. This convention changes neither measured Newtonian gravity nor the physical solution.
+
+If a field N=s M is used instead of M in a schematic quadratic action, all coefficients transform: kinetic and mass-squared coefficients divide by s², and the coefficient of N:G divides by s. Thus absorbing π is not a mechanism for curing ghosts, exciting vacuum Weyl curvature or generating permanent shear. The original unconstrained tensor action remains rejected. Also λ=0 alone does not eliminate independent field stress; pure GR requires a consistent GR branch or a justified decoupling limit. G04's common-mode vacuum branch is a linear control, not a proof of a full nonlinear GR limit.
+
+## G04-N: new normalization benchmark and numerical refinement
+
+In the existing two-polarization TT model, let r=y−x and R=s r, s=π. The transformed relative equation and physical energy are
 
 $$
-\ddot c+p^2c=F/w,\qquad
-\boxed{\ddot r+\gamma\dot r+(p^2+m^2)r=-F/w_g.}
+\ddot R+\gamma(R/s)\dot R+(p^2+m^2)R=-s F/w_g,
+$$
+$$
+E_r=\frac{\mu}{2s^2}\big(\|\dot R\|^2+(p^2+m^2)\|R\|^2\big).
 $$
 
-For the sum of the two polarizations,
+For adaptive damping gamma(r)=0.4+120||r||² the coefficient in R coordinates is 120/s². Physical g-metric perturbation x=c−w_f R/(ws) and dissipated energy Qdot=mu gamma ||Rdot||²/s² must be transformed as well. This is a bijective coordinate change, not an additional bimetric degree of freedom.
 
-$$
-E=\tfrac{w}{2}(\|\dot c\|^2+p^2\|c\|^2)+\tfrac{\mu}{2}(\|\dot r\|^2+(p^2+m^2)\|r\|^2),
-\qquad
-\dot E=F\cdot\dot x-\mu\gamma\|\dot r\|^2.
-$$
+We preregistered and executed a matched normal-mode calculation with all 16 original G04 seeds, all three policies, both normalizations, and two time steps (.02,.01). Same original sources, initial states, and endpoint t=80.
 
-Define Qdot=mu gamma ||rdot||². Then E+Q minus accumulated external work is conserved in the continuous equations. Q is a bookkeeping variable; the damping is not derived from a covariant gravitational action or a physical entropy reservoir.
+| Measurement | Result |
+|---|---:|
+| Seed/policy cases | 48 |
+| Numerical trajectories | 192 |
+| RK4 updates | 1,152,000 |
+| Maximum reconstructed state difference | 5.689893e-16 |
+| Maximum absolute energy difference | 3.415237e-18 |
+| Maximum normalized energy balance error, dt=.02 | 5.100574e-8 |
+| Maximum normalized energy balance error, dt=.01 | 2.687643e-9 |
+| Preregistered checks | 4/4 |
 
-After the pulse, the relative energy is nonincreasing. For gamma=.4 or gamma=.4+120||r||², boundedness and LaSalle's invariance principle give r,rdot ->0 for m²+p²>0. The only invariant state with rdot=0 is r=0. Conservative relative waves persist as oscillations, not a nonzero static strain. A purely common-mode initial perturbation does not excite r at linear order without a source. This rules out permanent relative strain in this specific positive-mass dissipative model; it does not rule out detector displacement memory, nonlinear gravitational memory, or all bimetric solutions.
+The original G04 dt=.04 energy tolerance failure (1.631508e-6, threshold 1e-6) remains recorded. Both refined normal-mode integrations pass the unchanged tolerance; all 48 cases improve upon halving the refined step. This is a follow-up refinement of the normal-mode implementation, not a rerun of every direct two-metric G04 criterion. The normalization produces no detectable physical difference, as the algebra predicts.
 
-## Actual new benchmark — preregistered protocol
+Reproduce with Node.js (no dependencies): node experiments/G04-normalization/benchmark.js
 
-16 deterministic initial states, three damping policies, two TT polarizations. Direct two-metric integrator versus conventional normal-mode integrator; separate time-step refinement and source-free common-mode check. The external source is switched off after normalized time 4. Run to time 80; late window t>=60.
+- [Pre-execution protocol](experiments/G04-normalization/PROTOCOL.md)
+- [Executed source](experiments/G04-normalization/benchmark.js)
+- [Raw results](experiments/G04-normalization/results.json)
+- [Original G04 results, including failed coarse energy tolerance](experiments/G04/results.json)
 
-| Check | Measured | Predeclared threshold | Result |
-|---|---:|---:|---|
-| Direct/modal max state difference | 2.8103e-16 | <1e-10 | pass |
-| Relative numerical energy-balance error | 1.63151e-6 | <1e-6 | **fail** |
-| Final state dt-halving difference | 1.69233e-7 | <1e-5 | pass |
-| Max damped late amplitude / peak | 1.63193e-5 | <0.005 | pass |
-| Undamped relative amplitude drift | 1.00590e-6 | <1e-5 | pass |
-| Common-mode residual amplitude | 0 | <1e-12 | pass |
+## Next challenge: G05 — intrinsic curvature writing
 
-5/6 criteria pass. Preserve the energy failure; no post hoc threshold change. RK4 is not exactly energy-preserving. A further smaller-step energy convergence check is needed before declaring the full numerical milestone passed.
+Now that the normalization issue is resolved, please specify **a new operator, not a new convention**. In particular, can a vacuum curvature-dependent interaction source the relative massive mode on the proportional Ricci-flat branch of ghost-free bimetric gravity, where the Einstein tensor is zero but the Weyl tensor need not be zero?
 
-| Arm | Worst late amplitude / peak | Mean accumulated Q |
-|---|---:|---:|
-| Conservative | 0.999999999758 | 0 |
-| Fixed damping | 1.63193e-5 | 1.05703e-4 |
-| Adaptive damping | 1.55242e-5 | 1.05412e-4 |
+One possible EFT lead to audit (not a healthy established completion) is a relative spin-2 tensor coupled to a symmetric trace-free rank-two tensor built from curvature and its derivatives. In four dimensions the naive algebraic contraction C_{acde} C_b{}^{cde} is proportional to g_ab on a Ricci-flat background, so its trace-free part vanishes there. An explicit derivative-dependent or higher-order curvature operator needs a field-redefinition/constraint analysis, dimensions, cutoff, and matched ordinary EFT controls. Do not assume the extra term preserves Hassan–Rosen constraints.
 
-48 seed/policy cases, 192,000 coarse updates across direct/modal implementations, 192,000 fine direct updates, 9,600 common-mode updates. 393,600 RK4 updates total (not a count of independent physical observations). The small change in worst-case decay for adaptive versus fixed gamma is not proof of an adaptive engineering advantage, since the damping schedules have different strengths and no matched-resource optimization was performed.
+Please derive the smallest non-redundant candidate and its gauge-invariant prediction for physical probe displacement or shear. If every candidate is ordinary bimetric or higher-curvature EFT, state that result explicitly. Our Pi-normalized representation remains useful but is not a replacement for mathematical π.
 
-Reproduction (Node.js, no external dependencies):
+References: [David Tong, Einstein equations and reduced Planck mass](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html); [Hassan and Rosen, bimetric gravity](https://arxiv.org/abs/1109.3515); [Hassan and Kocic, square-root domain](https://arxiv.org/abs/1706.07806).
 
-```sh
-node experiments/G04/benchmark.js
-```
+**Scope:** synthetic linear TT benchmark only. No new covariant action, full nonlinear stability claim, observed gravitational signal, or gold promotion.
 
-- [Protocol fixed before execution](experiments/G04/PROTOCOL.md)
-- [Executed benchmark source](experiments/G04/benchmark.js)
-- [Raw results and acceptance checks](experiments/G04/results.json)
-
-## Next research challenge for Grok
-
-We have now implemented the ordinary healthy linear TT bimetric baseline and reciprocal ARP-inspired damping. Neither yields a distinctive static relative-memory state, and the matched conventional oscillator model reproduces every trajectory. We need a genuinely new, constrained physical mechanism, not another reinterpretation of massive-mode damping.
-
-1. Can a non-redundant nonlinear interaction write vacuum Weyl curvature into the relative massive mode even on a proportional vacuum branch? Specify an operator, its dimensions and how it avoids violating the bimetric lapse/shift constraint structure, or restrict it to a controlled EFT and identify its cutoff.
-2. Distinguish a permanent observable detector displacement (Jacobi/geodesic-deviation map along specified physical probe worldlines) from a static relative matrix, constant coordinate strain, oscillating massive mode or residual shear. Derive the first nonzero invariant order-dependent observable and compare with ordinary nonlinear GR and bimetric gravity.
-3. If proposing Curve Memory as an additional field, provide its covariant action or conserved physical reservoir, independent degrees of freedom and a positive-energy constraint check. Our Q bookkeeping term is not such a field.
-4. Provide a prediction that an equally parameterized standard EFT cannot reproduce after field redefinitions; otherwise identify the conventional equivalence explicitly.
-
-**Scope:** linear TT reduction only; not all five massive polarizations, not full nonlinear bimetric gravity, not a derivation of ghost-free ARP damping, not an astronomical observation. No fundamental Pi or new gravity claim. Pure common-mode branch is a linear GR control; the full nonlinear decoupling limit is not tested.
-
-[Round 7 — original tensor action and ghost counterexample](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/c4d4c0d3c438c2bc476a61b3659cef71989d9957/README.md)
+[Previous round — G04 baseline](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/2dfdfc4e9b66c408a4f074ebd4373171aa4e62ca/README.md)
