@@ -1,0 +1,130 @@
+{
+  "checks": {
+    "det_one": true,
+    "matrix_metric": true,
+    "hyperboloid_constraint": true,
+    "embedding_pullback": true,
+    "embedding_chart": true,
+    "curved_K": true,
+    "flat_K": true,
+    "amplitude_identity": true,
+    "on_shell": true,
+    "curved_amplitude": true,
+    "flat_cancellation": true,
+    "ordinary_sigma_match": true,
+    "energy_scaling": true,
+    "sampled_positive_metric": true,
+    "count": true
+  },
+  "kinematics": 1024,
+  "max_curved_error": 4.163336342344337e-17,
+  "max_flat_amplitude": 4.163336342344337e-17,
+  "max_sigma_difference": 4.163336342344337e-17,
+  "max_scaling_error": 4.163336342344337e-17,
+  "max_mass_shell_error": 4.440892098500626e-16,
+  "minimum_sampled_eigenvalue": 0.03999999999999998,
+  "rows": [
+    {
+      "f": 0.5,
+      "E_over_f": 0.01,
+      "min_amplitude": -0.00010000000000000003,
+      "max_amplitude": -0.00009999999999999996
+    },
+    {
+      "f": 0.5,
+      "E_over_f": 0.03,
+      "min_amplitude": -0.0009000000000000003,
+      "max_amplitude": -0.0008999999999999997
+    },
+    {
+      "f": 0.5,
+      "E_over_f": 0.1,
+      "min_amplitude": -0.010000000000000005,
+      "max_amplitude": -0.009999999999999997
+    },
+    {
+      "f": 0.5,
+      "E_over_f": 0.3,
+      "min_amplitude": -0.09000000000000004,
+      "max_amplitude": -0.08999999999999997
+    },
+    {
+      "f": 1,
+      "E_over_f": 0.01,
+      "min_amplitude": -0.00010000000000000003,
+      "max_amplitude": -0.00009999999999999996
+    },
+    {
+      "f": 1,
+      "E_over_f": 0.03,
+      "min_amplitude": -0.0009000000000000003,
+      "max_amplitude": -0.0008999999999999997
+    },
+    {
+      "f": 1,
+      "E_over_f": 0.1,
+      "min_amplitude": -0.010000000000000005,
+      "max_amplitude": -0.009999999999999997
+    },
+    {
+      "f": 1,
+      "E_over_f": 0.3,
+      "min_amplitude": -0.09000000000000004,
+      "max_amplitude": -0.08999999999999997
+    },
+    {
+      "f": 2,
+      "E_over_f": 0.01,
+      "min_amplitude": -0.00010000000000000003,
+      "max_amplitude": -0.00009999999999999996
+    },
+    {
+      "f": 2,
+      "E_over_f": 0.03,
+      "min_amplitude": -0.0009000000000000003,
+      "max_amplitude": -0.0008999999999999997
+    },
+    {
+      "f": 2,
+      "E_over_f": 0.1,
+      "min_amplitude": -0.010000000000000005,
+      "max_amplitude": -0.009999999999999997
+    },
+    {
+      "f": 2,
+      "E_over_f": 0.3,
+      "min_amplitude": -0.09000000000000004,
+      "max_amplitude": -0.08999999999999997
+    },
+    {
+      "f": 4,
+      "E_over_f": 0.01,
+      "min_amplitude": -0.00010000000000000003,
+      "max_amplitude": -0.00009999999999999996
+    },
+    {
+      "f": 4,
+      "E_over_f": 0.03,
+      "min_amplitude": -0.0009000000000000003,
+      "max_amplitude": -0.0008999999999999997
+    },
+    {
+      "f": 4,
+      "E_over_f": 0.1,
+      "min_amplitude": -0.010000000000000005,
+      "max_amplitude": -0.009999999999999997
+    },
+    {
+      "f": 4,
+      "E_over_f": 0.3,
+      "min_amplitude": -0.09000000000000004,
+      "max_amplitude": -0.08999999999999997
+    }
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "sympy": "1.14.0"
+  },
+  "metric": "Matrix([[f**2, 0], [0, f**2*exp(2*u)]])",
+  "K": "-1/f**2"
+}
