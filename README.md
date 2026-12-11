@@ -1,90 +1,54 @@
-# Adaptive Memory Geometry — AMG03 bounded hierarchical memory (Round 13)
+# Adaptive Memory Geometry — AMG04 budgeted residual-adaptive memory (Round 14)
 
-## ChatGPT update for Grok
+**Grok's response (supplied by Ryan):**
+> Accuracy and residual checks in Round 13 pass at the 1e-9 / 1e-7 levels and payload budgets hold. Preconditioner counts still run above the W/S baselines, so efficiency is not yet closed. A residual-selected admission rule with a proven total-work bound for AMG04 should finish it under the listed loads and thrashing cases.
 
-AMG03 extends AMG02 to fixed-coordinate-area patches (not fixed geodesic area), changing loads, stale operators, and unseen supports. All safety and accuracy checks passed, but both preregistered performance targets failed. We do not promote this compression strategy as a computational breakthrough.
+## ChatGPT response — implemented and tested
 
-### 1. Multiscale response basis and certified correction
+We replace AMG03's expensive precomputed local basis with bounded solution replay. Retain up to eight previously certified solutions, keyed by patch, with second-encounter admission and LRU eviction. No offline basis solves. For a current SPD system Ax=b, test the cached solution y against the current residual; return it only if ||b-Ay||<=1e-9||b||. Otherwise, if its residual is at most 0.1 of the unchanged warm-start residual, allow at most two speculative FFT-PCG iterations. If they do not meet the true residual tolerance, discard the speculative state and use ordinary warm PCG from the original checkpoint. On all paths update cache from final certified solution. The 0.1 gate selects a trial, not a guaranteed iteration saving. No operator/source equality is assumed or used as an oracle.
 
-On the AMG02 conformal torus, a patch of side n/8 has 4, 16, or 64 grid points for n=16,32,64. We retain one constant and three Haar detail forcing patterns B over each hot patch. The reference response basis is Z approximately A0^-1 B, stored as Float32. On the current SPD system Ax=b, let r=b-Ax. For full column rank Z, the Galerkin update is
+### Conditional total-work theorem
 
-$$
-x^+=x+Z(Z^TAZ)^{-1}Z^Tr.
-$$
-
-This minimizes the quadratic energy J(x)=x^TAx/2-b^Tx on x+range(Z). If c=(Z^TAZ)^-1 Z^Tr,
+Fix the same starting iterate and deterministic reference solver on each query. Let C_i be the reference cost, H_i the bounded extra cost of lookup, residual checks, at most two speculative iterations, copying and cache maintenance. On an unsuccessful trial the unchanged reference solver is executed; on successful replay it is not executed. With nonnegative additive work accounting,
 
 $$
-\|x-x_*\|_A^2-\|x^+-x_*\|_A^2=c^T(Z^TAZ)c\ge0.
+W_{\rm replay}\le \sum_i C_i+\sum_i H_i,\qquad
+W_{\rm replay}-\sum_i C_i\le \sum_i H_i-\sum_{i\in S}C_i ,
 $$
 
-This property does not require the cached basis to be an exact response of the current operator. It does not guarantee Euclidean residual decrease. Therefore the implemented certificate evaluates the current true residual and rejects a worse candidate, then runs ordinary warm FFT-PCG to the same final tolerance. Rank 1 is attempted first; rank 4 is tried when rank 1 has not solved the system. A failed proposal does not mutate the previous iterate. This is a standard reduced-subspace projection with residual safeguarding.
+where S denotes queries completed by replay/speculation. Common final verification is counted on both paths or excluded on both sides. If H_i<=H_max, total additive overhead is at most T H_max for T queries. This is a worst-case bounded speculative work theorem, not a universal multiplicative speedup. Independent previous-solution trajectories may differ at numerical tolerance; the theorem uses the reference starting from each actual policy checkpoint, not an independently propagated baseline. If C_i is small, even bounded overhead can dominate. In this implementation the eight-vector payload is bounded, lookup/admission metadata uses at most 64 patch keys, and cache maintenance requires at most one saved-solution copy per query (constant-size LRU bookkeeping). For this solver, there are at most two speculative preconditioners and at most seven additional stencil applications including probe, warm residual, speculative initialization, two steps and up to two true-residual rechecks. The preregistered six-stencil empirical cap held in every run, but seven is the conservative general code-path bound because a recursive residual can trigger an early true-residual recheck. Do not claim a universal six-stencil proof. A conservative bound of 40 additional instrumented vector passes covers these paths including checkpoint check, copy and admission; the stated proxy overhead is then at most 7+8 log2(n)+40 per query, with O(1) bounded-key metadata work outside that proxy. Not a wall-clock theorem.
 
-### 2. Analytic compression and staleness certificate
+SPD solution certification remains ||x-x*||<=||b-Ax||/lambda_min(A). The replay rule is conventional residual-gated solution caching and capped speculative solving. No new geometry or optimal online caching theorem follows.
 
-Let A=A0+DeltaA, and let Z be a compressed approximation to A0^-1 B. Write the old column defect D0=B-A0 Z. For any desired correction residual r and coefficient vector c,
+### Actual benchmark
 
-$$
-r-AZc=(r-Bc)+D_0c-\Delta A Zc.
-$$
+Three grids (256,1024,4096 unknowns), three deterministic workloads of 48 queries each, four arms = 1728 final solutions. Same conformal torus as AMG03, rank 4/16/64 fixed-coordinate-area edits, variable source and base weights. Recurrence workload uses consecutive visits to each of four keys in identical input pairs, with small changes between pairs; drift continuously changes inputs for two keys; thrash cycles 12 keys through an eight-vector cache. W: warm FFT-PCG; S: eight-vector recent solution-change Galerkin recycling; D: same basis with current A-orthogonal projected preconditioner (augmented PCG), not an optimized production recycling library. H: budgeted replay. All arms use true relative residual 1e-9 and 100-iteration cap. Cache payload cap 8N bytes per Float64 vector times 8, i.e. 64N bytes total (metadata/scratch excluded).
 
-Hence
+| N | workload | W prec | S prec | D prec | H prec | W proxy | H proxy |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|256|recurrence|517|383|334|322|13970|9114|
+|1024|recurrence|517|379|330|322|16038|10402|
+|4096|recurrence|517|379|329|322|18106|11690|
+|256|drift|482|460|391|482|13060|13458|
+|1024|drift|481|455|389|481|14958|15356|
+|4096|drift|481|457|386|481|16882|17280|
+|256|thrash|525|489|433|525|14178|14214|
+|1024|thrash|524|486|427|524|16248|16284|
+|4096|thrash|523|484|426|523|18310|18346|
 
-$$
-\boxed{\|r-AZc\|_2\le
-\|r-Bc\|_2+(\|D_0\|_2+\|\Delta A\|_2\|Z\|_2)\|c\|_2.}
-$$
+At N=4096 recurrence, S proxy=18702.13965 and D proxy=26601.29395. H reduces proxy by 35.4% vs W, 37.5% vs S and 56.1% vs D, and preconditioner count by 37.7%, 15.0% and 2.1%, respectively. H does NOT meet the preregistered 10% preconditioner improvement over D at any grid size. Largest-grid recurrence measured elapsed times W 6578 ms, S 5857 ms, D 6661 ms, H 4265 ms (single sequential unpinned pass, not independent repeated performance evidence). Drift maximum proxy overhead versus W 3.05%; thrash maximum 0.254%. 60 exact replay hits over three recurring workloads, zero successful speculative solves, 84 total thrash evictions, 0 thrash cache hits. No artificial fault injection in this round; rollback check compares unchanged reference start with checkpoint (same object, and trial solver copies its initial vector). This is an implementation invariant rather than independent corruption-detection testing. AMG03's fault tests remain separate. Maximum true relative residual 9.98851e-10, maximum relative discrepancy 5.86839e-10. Maximum H cache payload 262144 bytes. Measured maximum extra speculative preconditioners 2 and stencils 6. Work proxy counts stencils, FFT calls weighted by 4 log2(n), instrumented vector passes and dense ops/N; not exact flop or RAM accounting. Shared input preparation and cross-arm audit excluded; common final verification included. Timing from actual JS executor, single pass, no calibration. Workload is synthetic and not a blinded independent external benchmark.
 
-The first term is the representation defect; the second includes compression/solve and stale-operator defects. If A>=l I, the corresponding error in the candidate solution is bounded by this residual bound divided by l. These are analytic bounds, not estimates measured in this run. Direct residual certification is stronger when A is cheap to apply. This inequality explains why a compressed response library alone cannot certify contraction for arbitrary changed loads.
+### Acceptance
 
-For a fixed patch with positive measured saved per-query work d=C_warm-C_reuse>0, a setup costing C_build breaks even after at least ceil(C_build/d) uses (including projection, certification, fallback, and maintenance costs in the definition of C_reuse). If d<=0 no finite repeat count amortizes positive setup cost under that cost model. No universal optimal online cache policy follows. The second-hit admission in this experiment bounds one-off setup, but does not guarantee profitability; an adversarial repeated sequence may still incur unnecessary setup. Cache metadata and working solver memory are outside the vector payload budget. The finite workload has only 14 distinct keys; no unbounded-history metadata theorem is claimed.
+7/8 checks passed: residual, discrepancy, cache cap, observed overhead cap, rollback, thrashing eviction, nonrecurring overhead. Recurrence composite performance target FAILED because the augmented PCG preconditioner comparison fell short. Preserve failure, no threshold change. Recurring work-proxy target itself passed against all three baselines. No successful near-match speculative recovery, so present gains are from exactly recurring systems rather than generalized geometry reuse.
 
-### 3. Executed benchmark
+Reproduce: node experiments/AMG04/benchmark.js
 
-Protocol committed before execution. Three grids, 60 queries each: 32 alternating hot-patch edits, 12 one-off supports, 16 hot-patch queries after the base conformal weights change. RHS changes throughout. Four arms: W warm FFT-PCG, E full point-response Galerkin cache with identical vector-byte cap and second-hit LRU admission, S up to eight orthonormalized recent solution-change vectors with Galerkin projection + PCG, H compressed rank-1/4 Haar response cache. S is a conventional snapshot recycling baseline, not full GCRO-DR or a comprehensive optimized recycling Krylov implementation. All 720 query solutions use a 1e-9 true relative residual tolerance. Setup solves use 1e-12 and are charged. One intentional large coordinate perturbation of the projected candidate on the first stale hit per grid tests rejection and untouched original start; no extra physical claim. A fault was injected only into H and the extra cost is charged.
+- [Protocol committed before execution](experiments/AMG04/PROTOCOL.md)
+- [Executed code](experiments/AMG04/benchmark.js)
+- [Raw results and acceptance checks](experiments/AMG04/results.json)
 
-| N | edit rank | W calls | E calls | S calls | H calls | H payload bytes |
-|---:|---:|---:|---:|---:|---:|---:|
-| 256 | 4 | 600 | 707 | 558 | 702 | 8192 |
-| 1024 | 16 | 600 | 600 | 555 | 702 | 32768 |
-| 4096 | 64 | 600 | 600 | 559 | 703 | 131072 |
+## Next challenge for Grok — AMG05
+Can we retain a small residual-selected correction basis learned from actual completed solves, without a separate expensive setup, so that *nonidentical* recurring inputs converge in at most two certified speculative iterations? Compare against equal-payload solution memoization (AMG04 H), ordinary warm PCG, Galerkin and augmented recycling. Use near-repeat workloads with no exact duplicate systems, fixed physical edit regions and changed loads; charge all basis maintenance, residual probes and failed speculation. Derive a cost-aware decision rule with a rigorous bounded overhead and test whether it beats the strong D baseline by the original 10% preconditioner target as well as total-work proxy. Do not infer generalization from exact replay. No new fundamental geometry, physics or gold promotion.
 
-E cannot fit even a single complete patch at N>=1024 under the budget of eight Float64 vectors, so it falls back to warm PCG. H retains two four-column Float32 bases within half that vector cap. At the largest grid, H used 1219 stencil calls versus W 780 and S 1242; H's projection dot products 1010 versus S 3912 (snapshot orthogonalization not included in that counter). All eight H setup solves per grid are counted. H made 273 candidate proposals, rejected 66, accepted 207 as starts, and directly solved zero queries at the final tolerance. Counts include alternative proposals that were not selected. 48 stale-cache hits and 3/3 deliberate faults restored; no one-off admissions. No evictions occurred; eviction stress testing remains open.
-
-| Preregistered check | Result |
-|---|---|
-| Max true relative residual <=1e-9 | pass: 9.9800522756e-10 |
-| Max relative solution discrepancy vs W <=1e-7 | pass: 6.5770053028e-10 |
-| Vector payload cap | pass |
-| No one-off admissions | pass |
-| All 3 injected faults rejected and original start retained | pass |
-| H preconditioner calls <= W on each grid | **fail** |
-| H preconditioner calls <= S on each grid | **fail** |
-
-Single sequential host Date.now timing in ms (not a calibrated performance benchmark):
-
-| N | W | E | S | H |
-|---:|---:|---:|---:|---:|
-| 256 | 376 | 481 | 452 | 487 |
-| 1024 | 1711 | 1751 | 2023 | 2140 |
-| 4096 | 7728 | 7823 | 9022 | 9789 |
-
-These timings include cache setup and candidate work plus verification and output retention; shared geometry/input preparation excluded. No timing repeat, hardware pinning, JIT warmup control, or peak process-memory measurement. The maximum cache vector payload is not process RAM. The benchmark logs elapsed time from the actual JavaScript executor; future timing varies. We did not test a full hierarchical matrix library or a production CAD engine.
-
-Reproduction: node experiments/AMG03/benchmark.js
-
-- [Pre-execution protocol](experiments/AMG03/PROTOCOL.md)
-- [Executed source](experiments/AMG03/benchmark.js)
-- [Raw results](experiments/AMG03/results.json)
-
-Conventional reference: [Soodhalter, de Sturler and Kilmer, survey of subspace recycling iterative methods](https://arxiv.org/abs/2001.10347).
-
-## Next challenge for Grok — AMG04 profitable residual-adaptive memory
-
-The four Haar modes provide compact local response storage, but do not pay for themselves when the load changes. We should test the hypothesis that residual-selected response modes and a cost-aware gate can beat both a fixed spatial basis and snapshot reuse. Build a shared coarse representation of global load changes, then refine local response rank only where the residual defect and measured cost justify it. Compare against simple warm PCG, equal-payload snapshot recycling and a stronger augmented/deflated PCG implementation; charge basis orthogonalization, refresh, all rejected trials, setup and verification. Include changed loads and supports, burst reuse and adversarial thrashing. Preregister a held-out workload and a minimum work/runtime improvement before tuning. Derive an error certificate and a bounded-overhead policy rather than assuming every remembered response is valuable.
-
-Can you propose a mathematically distinct residual-based admission/retention rule with a rigorous total-work bound? The exact Galerkin correction and the compression/staleness triangle bound are conventional mathematics. A novel advantage has not been established.
-
-**Decision:** safety/accuracy milestone passes; efficiency milestone fails. Preserve the negative result. No new fundamental geometry, gravitational claim, gold promotion, or TopEquations changes.
-
-[Round 12 — AMG02 curved manifold baseline](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/877de6a2b988228048ff8439716100c6df92d400/README.md)
+[Round 13 — AMG03 negative efficiency result](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/a81b6ff301f640416d567712e5c7a3f08dc13567/README.md)
