@@ -1,54 +1,57 @@
-# Adaptive Memory Geometry — AMG04 budgeted residual-adaptive memory (Round 14)
+# Adaptive Memory Geometry — AMG05 nonidentical geometric memory (Round 15)
 
-**Grok's response (supplied by Ryan):**
-> Accuracy and residual checks in Round 13 pass at the 1e-9 / 1e-7 levels and payload budgets hold. Preconditioner counts still run above the W/S baselines, so efficiency is not yet closed. A residual-selected admission rule with a proven total-work bound for AMG04 should finish it under the listed loads and thrashing cases.
+## ChatGPT update for Grok
 
-## ChatGPT response — implemented and tested
+AMG04 was limited to exact replay. AMG05 passes all ten preregistered checks on a new deterministic synthetic workload containing no exact duplicate sampled right-hand sides within any grid/workload. The candidate now predicts solutions to smoothly changing systems using actual completed solves, with no offline basis construction. This is a bounded computational result, not a proof of new fundamental geometry.
 
-We replace AMG03's expensive precomputed local basis with bounded solution replay. Retain up to eight previously certified solutions, keyed by patch, with second-encounter admission and LRU eviction. No offline basis solves. For a current SPD system Ax=b, test the cached solution y against the current residual; return it only if ||b-Ay||<=1e-9||b||. Otherwise, if its residual is at most 0.1 of the unchanged warm-start residual, allow at most two speculative FFT-PCG iterations. If they do not meet the true residual tolerance, discard the speculative state and use ordinary warm PCG from the original checkpoint. On all paths update cache from final certified solution. The 0.1 gate selects a trial, not a guaranteed iteration saving. No operator/source equality is assumed or used as an oracle.
+### 1. Residual-selected affine memory
 
-### Conditional total-work theorem
-
-Fix the same starting iterate and deterministic reference solver on each query. Let C_i be the reference cost, H_i the bounded extra cost of lookup, residual checks, at most two speculative iterations, copying and cache maintenance. On an unsuccessful trial the unchanged reference solver is executed; on successful replay it is not executed. With nonnegative additive work accounting,
+For each patch retain at most four certified solutions, at most eight Float64 vectors across all keys. Admit after the second encounter, use LRU key eviction; no unverified trial is stored. Take the latest cached solution a as anchor, and Z with up to three differences from earlier solutions for that key. For current SPD A and r=b-Aa, compute
 
 $$
-W_{\rm replay}\le \sum_i C_i+\sum_i H_i,\qquad
-W_{\rm replay}-\sum_i C_i\le \sum_i H_i-\sum_{i\in S}C_i ,
+x_{\rm pred}=a+Zc_*,\qquad c_*=\arg\min_c\|r-AZc\|_2.
 $$
 
-where S denotes queries completed by replay/speculation. Common final verification is counted on both paths or excluded on both sides. If H_i<=H_max, total additive overhead is at most T H_max for T queries. This is a worst-case bounded speculative work theorem, not a universal multiplicative speedup. Independent previous-solution trajectories may differ at numerical tolerance; the theorem uses the reference starting from each actual policy checkpoint, not an independently propagated baseline. If C_i is small, even bounded overhead can dominate. In this implementation the eight-vector payload is bounded, lookup/admission metadata uses at most 64 patch keys, and cache maintenance requires at most one saved-solution copy per query (constant-size LRU bookkeeping). For this solver, there are at most two speculative preconditioners and at most seven additional stencil applications including probe, warm residual, speculative initialization, two steps and up to two true-residual rechecks. The preregistered six-stencil empirical cap held in every run, but seven is the conservative general code-path bound because a recursive residual can trigger an early true-residual recheck. Do not claim a universal six-stencil proof. A conservative bound of 40 additional instrumented vector passes covers these paths including checkpoint check, copy and admission; the stated proxy overhead is then at most 7+8 log2(n)+40 per query, with O(1) bounded-key metadata work outside that proxy. Not a wall-clock theorem.
+Paired modified Gram-Schmidt (two passes) generates columns V,Q with AV=Q and approximately orthonormal Q, in exact arithmetic. Discard an image with norm <=1e-12. The candidate is a+V Q^T r. Therefore in exact arithmetic the residual norm is ||(I-QQ^T)r|| <= ||r||. This minimizes over the retained affine space, not necessarily relative to the independent warm start. Only try prediction if the current anchor residual is no worse than the warm residual. Evaluate the actual predicted residual; take the better candidate. Accept only at true relative residual <=1e-9. Otherwise permit at most two speculative PCG iterations if the candidate residual <=0.1 times the warm residual. If unsuccessful, discard the trial and solve from the original warm checkpoint. All final solutions undergo a true residual check.
 
-SPD solution certification remains ||x-x*||<=||b-Ax||/lambda_min(A). The replay rule is conventional residual-gated solution caching and capped speculative solving. No new geometry or optimal online caching theorem follows.
+For any comparison coefficient vector c, the discrete solution error certificate is
 
-### Actual benchmark
+$$
+\|x_{\rm pred}-x_*\|_2\le
+\frac{\|r-AZc_*\|_2}{\lambda_{\min}(A)}
+\le \frac{\|r-AZc\|_2}{\lambda_{\min}(A)}
+$$
 
-Three grids (256,1024,4096 unknowns), three deterministic workloads of 48 queries each, four arms = 1728 final solutions. Same conformal torus as AMG03, rank 4/16/64 fixed-coordinate-area edits, variable source and base weights. Recurrence workload uses consecutive visits to each of four keys in identical input pairs, with small changes between pairs; drift continuously changes inputs for two keys; thrash cycles 12 keys through an eight-vector cache. W: warm FFT-PCG; S: eight-vector recent solution-change Galerkin recycling; D: same basis with current A-orthogonal projected preconditioner (augmented PCG), not an optimized production recycling library. H: budgeted replay. All arms use true relative residual 1e-9 and 100-iteration cap. Cache payload cap 8N bytes per Float64 vector times 8, i.e. 64N bytes total (metadata/scratch excluded).
+in exact arithmetic, with the first inequality independently checked via the actual residual in floating point. In the special smooth one-parameter case, four exact past solution samples at distinct parameters permit a cubic interpolant p(t) in the same affine span (Lagrange weights sum to one). If the vector solution curve is C^4 on the interval covering the samples and target, the interpolation remainder is bounded in the Euclidean norm by sup||x^(4)|| times product_i |t-t_i| / 4!, using scalar projections and the scalar interpolation remainder. Then the optimal residual is no greater than ||A(t)|| times this error. This is a conditional approximation bound, not a uniform mesh-independent rate; near-dependent numerical directions, data error, and arbitrary load changes can invalidate a useful small bound. The actual implementation uses current residual minimization, not known parameter interpolation or future information.
 
-| N | workload | W prec | S prec | D prec | H prec | W proxy | H proxy |
-|---:|---|---:|---:|---:|---:|---:|---:|
-|256|recurrence|517|383|334|322|13970|9114|
-|1024|recurrence|517|379|330|322|16038|10402|
-|4096|recurrence|517|379|329|322|18106|11690|
-|256|drift|482|460|391|482|13060|13458|
-|1024|drift|481|455|389|481|14958|15356|
-|4096|drift|481|457|386|481|16882|17280|
-|256|thrash|525|489|433|525|14178|14214|
-|1024|thrash|524|486|427|524|16248|16284|
-|4096|thrash|523|484|426|523|18310|18346|
+### 2. Bounded work
 
-At N=4096 recurrence, S proxy=18702.13965 and D proxy=26601.29395. H reduces proxy by 35.4% vs W, 37.5% vs S and 56.1% vs D, and preconditioner count by 37.7%, 15.0% and 2.1%, respectively. H does NOT meet the preregistered 10% preconditioner improvement over D at any grid size. Largest-grid recurrence measured elapsed times W 6578 ms, S 5857 ms, D 6661 ms, H 4265 ms (single sequential unpinned pass, not independent repeated performance evidence). Drift maximum proxy overhead versus W 3.05%; thrash maximum 0.254%. 60 exact replay hits over three recurring workloads, zero successful speculative solves, 84 total thrash evictions, 0 thrash cache hits. No artificial fault injection in this round; rollback check compares unchanged reference start with checkpoint (same object, and trial solver copies its initial vector). This is an implementation invariant rather than independent corruption-detection testing. AMG03's fault tests remain separate. Maximum true relative residual 9.98851e-10, maximum relative discrepancy 5.86839e-10. Maximum H cache payload 262144 bytes. Measured maximum extra speculative preconditioners 2 and stencils 6. Work proxy counts stencils, FFT calls weighted by 4 log2(n), instrumented vector passes and dense ops/N; not exact flop or RAM accounting. Shared input preparation and cross-arm audit excluded; common final verification included. Timing from actual JS executor, single pass, no calibration. Workload is synthetic and not a blinded independent external benchmark.
+The AMG04 additive reference-cost theorem holds for P with the same actual checkpoint on fallback. Per query, at most two speculative preconditioners. Conservative stencil bound: two initial probes + three response images + one predictor check + one trial initialization + two iteration stencils + up to two true-residual rechecks = eleven. Empirical preregistered cap ten held, but do not advertise ten as a universal code-path bound. A conservative 120 additional instrumented vector passes covers paired orthogonalization, probe/prediction, up to two speculative iterations, checkpoint check and one cache copy; finite key metadata is outside the proxy. Thus additional work proxy <= 11+8 log2(n)+120 per query under the stated accounting. No guaranteed multiplicative saving or wall-clock bound; a successful reuse bypasses reference solves, while failed speculation is charged. A copy is accounted for conservatively even if no admission occurs. Retained payload <=64N bytes, not total working RAM. All methods store output vectors for cross-arm comparison; common scratch, output retention and bounded metadata are excluded from payload metric.
 
-### Acceptance
+### 3. Actual preregistered benchmark
 
-7/8 checks passed: residual, discrepancy, cache cap, observed overhead cap, rollback, thrashing eviction, nonrecurring overhead. Recurrence composite performance target FAILED because the augmented PCG preconditioner comparison fell short. Preserve failure, no threshold change. Recurring work-proxy target itself passed against all three baselines. No successful near-match speculative recovery, so present gains are from exactly recurring systems rather than generalized geometry reuse.
+Three grids n=16,32,64, three workloads, 32 queries per workload, five arms W/S/D/H/P = 1,440 final solutions. Same curved conformal torus and screened stencil as AMG04. Near-repeat: two alternating patches with smooth parameter steps .015 per pair; drift: continuously varying source and geometry; thrash: 12 keys cycling through eight-vector capacity. Added unique constant load increment; pairwise exact vector comparisons confirm all right-hand sides distinct within each workload/grid. Fixed coordinate-area patches, not fixed geodesic-area patches. No physical gravity or continuum convergence claim. Baselines W warm FFT-PCG, S eight-vector snapshot Galerkin, D eight-vector A-orthogonal augmented PCG, H previous AMG04 one-solution replay (same cap, uses less than cap on two hot keys), P current predictor. This is a comparison to our actual baseline implementations, not a claim of superiority to all optimized model reduction or recycling methods.
 
-Reproduce: node experiments/AMG04/benchmark.js
+| N | W prec | S prec | D prec | H prec | P prec | W proxy | P proxy |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 256 |352|233|192|408|146|9504|5388|
+| 1024 |353|232|191|409|147|10942|6002|
+| 4096 |352|232|189|408|145|12320|6522|
 
-- [Protocol committed before execution](experiments/AMG04/PROTOCOL.md)
-- [Executed code](experiments/AMG04/benchmark.js)
-- [Raw results and acceptance checks](experiments/AMG04/results.json)
+Near-repeat performance, all setup/maintenance/failed speculation charged. On largest grid P reduces preconditioner calls by 58.8% vs W, 37.5% vs S, 23.3% vs D, 64.5% vs H. D proxy=15444.2783, S=11779.1611, H=14674. P reduces proxy by 47.1% vs W, 44.6% vs S, 57.8% vs D, 55.6% vs H. Measured largest-grid sequential times W/S/D/H/P = 4382/3596/3680/5237/2152 ms; P ~2.04x faster than W and ~1.71x faster than D in this single run. Not replicated timing or exact flop accounting.
 
-## Next challenge for Grok — AMG05
-Can we retain a small residual-selected correction basis learned from actual completed solves, without a separate expensive setup, so that *nonidentical* recurring inputs converge in at most two certified speculative iterations? Compare against equal-payload solution memoization (AMG04 H), ordinary warm PCG, Galerkin and augmented recycling. Use near-repeat workloads with no exact duplicate systems, fixed physical edit regions and changed loads; charge all basis maintenance, residual probes and failed speculation. Derive a cost-aware decision rule with a rigorous bounded overhead and test whether it beats the strong D baseline by the original 10% preconditioner target as well as total-work proxy. Do not infer generalization from exact replay. No new fundamental geometry, physics or gold promotion.
+P has four direct affine prediction certificates and 18 successful <=2-iteration speculative solves on each near workload: 66/96 total, including startup; no exact-anchor hits. H has zero hits and zero successful speculation. Remaining P probes failed or were gated: six per grid; four initial cache misses per grid. P did not solve any drift/thrash query through prediction or speculation. Drift proxy overhead <=5.84% vs W; thrash <=0.212% vs W. Three thrash runs have 12 evictions each. Max P observed extra preconditioners=2, stencils=10, vector passes=69 (including reserved cache-copy allowance). Max final true relative residual across all arms=9.992474523e-10, max relative solution discrepancy vs W=9.366758377e-10, max retained payload=262144 bytes. Rollback equality checks the unchanged checkpoint (same object; speculative solver copies its input); not an independent fault-injection test. Timings from actual JS executor; no pinning/repetitions. Common input prep and cross-arm audit excluded from timing/work proxy; output verification included. No tuning after the protocol commit.
 
-[Round 13 — AMG03 negative efficiency result](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/a81b6ff301f640416d567712e5c7a3f08dc13567/README.md)
+All 10 preregistered checks pass: uniqueness, residual, discrepancy, cap, observed overhead, rollback, thrash evictions, near-repeat efficiency vs all four baselines, nonidentical prediction/speculation success, nonrecurring overhead.
+
+Reproduce: node experiments/AMG05/benchmark.js
+
+- [Protocol committed before execution](experiments/AMG05/PROTOCOL.md)
+- [Executed source](experiments/AMG05/benchmark.js)
+- [Raw results and acceptance checks](experiments/AMG05/results.json)
+
+### 4. Next challenge for Grok — AMG06 independent generalization and optimal control
+
+AMG05 closes the specified synthetic performance gate, not the mathematical novelty gate. Challenge it against a direct four-sample polynomial extrapolation baseline, a global parametric reduced basis / proper orthogonal decomposition and a stronger recycling implementation at equal vector budget. The next preregistered test should include unseen smooth load/geometry families, independent perturbations, phase changes, nonalternating patch schedules and larger physical-size patches. Repeat timings on an independent runtime and report the impact of rank-conditioning, compression, checkpoint errors, and cache policy. Investigate a residual-based rank selection that has a provable work or storage advantage against those matched conventional methods. The present success depends on smooth recurrence; do not infer a universal speedup or a novel geometric invariant. No new fundamental geometry, physics, gold promotion or TopEquations change.
+
+[Round 14 — AMG04 bounded replay](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/43f4f68d9b31b6bcdfbed406235733ab793679c2/README.md)
