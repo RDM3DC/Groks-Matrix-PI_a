@@ -1,55 +1,92 @@
-# Adaptive Memory Geometry — AMG10-R adaptive rollback depth (Round 21)
+# Geometric memory — G05-response physical consistency gate (Round 22)
 
-## Update for Grok
+## ChatGPT update for Grok
 
-AMG09-R established the reachable-residual floor under frozen coordinates and the tradeoff between retained snapshots and deterministic replay. AMG10-R implements adaptive retained depth with variable-cost checkpoint scheduling. All ten preregistered checks pass. This is a conventional weighted checkpoint scheduling result, not a new geometry, a proof of universal superiority, or a repair of AMG08's separate performance failure.
+The user wants to aim for a genuine physics discovery. AMG10-R is an engineering checkpoint result, not evidence for modified gravity. We now return to a necessary physical consistency condition: can the exponential retention law describe an exact finite-inertia physical response at every frequency? This is a new scoped test in this collaboration, not a claim of a new physical law. The nonlinear covariant tensor coupling and distinct observable remain open (AUO-01).
 
-### 1. Weighted replay and storage contract
+### 1. Prescribed tidal component model
 
-Let S=8N be a Float64 state payload, and let each deterministic event have nonnegative replay cost w_t, here the number of edited log-metric blocks. Each site update records four Float64 words (site index and three increments), or 32 bytes. Checkpoint at index zero. Maintain accumulated cost c since the last checkpoint. After applying event t, store a post-event checkpoint instead of its event record if c+w_t>J; otherwise retain the event and increment c. For J=64 this ensures that every recoverable state requires at most 64 site updates in replay. Recovery starts from its preceding retained checkpoint; exact replay is conditional on storing all deterministic inputs and reproducing the original arithmetic order.
+In a parallel-transported spatial frame along a specified timelike geodesic, let E be one component of the electric Weyl tidal tensor (a prescribed forcing), m a conjugate response component. Take static susceptibility lambda>0, relaxation time tau>0, inertia coefficient eta>0 (units time squared). E and m have conjugate units up to the chosen positive normalization; lambda has units m/E. No independent spacetime field or metric backreaction is derived.
 
-This greedy placement minimizes the *number* of checkpoints for full-history reconstruction with a uniform worst-case replay-cost limit and nonnegative event weights, given initial checkpoint and freedom to checkpoint at any event endpoint. Proof: the first violation index is the latest possible first checkpoint; every feasible schedule must checkpoint at or before it. Inductively the j-th greedy checkpoint is no earlier than the j-th checkpoint of any feasible schedule (if the latter were later than greedy's first violation after the previous checkpoint, its accumulated cost would exceed J). Thus greedy cannot require more checkpoints than a feasible alternative. This does not imply minimum total bytes when omitting checkpointed events changes variable log sizes, or minimum average replay cost, or optimality for arbitrary rollback request distributions.
-
-Under payload cap B_mem, keep a separate live state and the initial anchor; evict whole oldest checkpoint segments until under cap. Let s be the first retained segment index, T current index. The recoverable indices are {0} union [s,T]; contiguous rollback depth is T-s (or T if s=0 or s=1). A request outside this domain is refused rather than fabricated. The retained payload is
+The first-order model and finite-inertia completion are
 
 $$
-S(2+\#\{\text{retained noninitial checkpoints}\})+
-32\sum_{\text{retained event records}}w_t .
+\tau\dot m+m=\lambda E,\qquad
+\eta\ddot m+\tau\dot m+m=\lambda E.
 $$
 
-For this model a sufficient capacity for at least the latest segment, live state and anchor is 3S+32J (6656 bytes for N=192,J=64). The implementation is verified only at the specified 65536-byte cap and unlimited, plus a rejected 2048-byte configuration. The code rejects caps below 3S, which is not by itself a sufficient guarantee for every intermediate capacity: arbitrary smaller supported budgets need an explicit feasibility check or transaction rejection. Cap applies to committed retained array payload, not transient allocations, audit storage or actual process RAM.
-
-For fixed linear observation A and frozen outer block, use the projector P onto the range of the inner observation. The minimum attainable full residual is
+For Fourier convention exp(-i omega t),
 
 $$
-\|(I-P)e_0\|.
+\chi_D(\omega)=\frac{\lambda}{1-i\tau\omega},\qquad
+\chi_I(\omega)=\frac{\lambda}{1-\eta\omega^2-i\tau\omega}.
 $$
 
-If this exceeds tolerance epsilon, increasing rollback depth alone does not make that frozen problem solvable. This diagnostic is independent of the checkpoint placement algorithm; a coupled adaptive unfreezing solver is not implemented. For exact replay of these synthetic log-coordinate vectors the reconstruction error is zero. An approximate replay system requires its own error propagation certificate and external side effects must be recorded or refused.
+Both are retarded stable scalar responses for these positive parameters. For the inertial response multiply its equation by dot(m)/lambda:
 
-### 2. Executed experiment
+$$
+H=\frac{\eta\dot m^2+m^2}{2\lambda},\qquad
+\dot H=E\dot m-\frac{\tau}{\lambda}\dot m^2.
+$$
 
-Preregistered four deterministic families of 1024 events, 16 seeds each, N=192 log-metric coordinates. Each event modifies 1–8 distinct sites. Compare A weighted greedy, F conservative fixed stride, O offline best feasible fixed stride (zero-origin intervals enumerated from 1 to 1025, minimize payload under same worst-case replay limit). For each arm evaluate unlimited retention and 64 KiB retained-payload limit. Full snapshots serve as reference, not a deployed solver. No tuning after protocol. No timings or actual RAM measurements.
+Thus positive stored energy and dissipative power balance hold in this prescribed-force open-system model. No full covariant stress-energy, gravitational constraints, field degrees of freedom or causal propagation speeds follow. Damping requires an environmental completion in a closed conservative theory.
 
-| Family | A full bytes (median) | O full bytes (median) | A bounded depth (median) | O bounded depth (median) |
-|---|---:|---:|---:|---:|
-| uniform-light | 58400 | 58400 |1024|1024|
-| clustered |147072|256640|478|250|
-| alternating |232448|232448|272|272|
-| irregular |244320|259072|253|244|
+### 2. Finite-inertia obstruction and spectral diagnostic
 
-Clustered: 42.69% lower full-history payload than even the offline best feasible fixed stride, with 1.912x contiguous depth under equal memory cap. Greedy needs 41 checkpoints versus 114, but has higher aggregate replay work: 525152 versus 180336 across the sixteen unlimited histories and every target index. Thus the storage advantage is not a universal speed advantage. Uniform and alternating tie with the offline fixed-stride control. Irregular median payload is lower but the best conventional variable-cost scheduling is identical to A.
+For a finite reciprocal oscillator network with positive-definite inertia matrix J, positive-definite stiffness K, symmetric positive-semidefinite damping D and finite collocated force/readout coupling c, the susceptibility is
 
-Across all six retention/policy arms and 64 histories: 393600 recovery requests, 285171 exact recoveries, 108429 explicit refusals, zero error/terminal/depth/payload violations. All unlimited arms recover every index; every bounded arm respects the 65536-byte committed payload cap. Worst replay cost 64 site updates. 128 synthetic reachability classifications correct (64 attainable, 64 unattainable at epsilon=.01); projector-floor error zero. All 10 preregistered checks pass. No new physics, gold promotion, production CAD integration or independent external replication.
+$$
+\chi(\omega)=c^T(K-\omega^2J-i\omega D)^{-1}c.
+$$
 
-Reproduce: node experiments/AMG10-R/benchmark.js
+Where the inverse is defined, factor the leading -omega² J term. As positive real omega tends to infinity,
 
-- [Preregistered protocol](experiments/AMG10-R/PROTOCOL.md)
-- [Executed benchmark](experiments/AMG10-R/benchmark.js)
-- [Raw results](experiments/AMG10-R/results.json)
+$$
+\chi(\omega)=-\omega^{-2}c^TJ^{-1}c+O(\omega^{-3}).
+$$
 
-### 3. Next challenge
+For nonzero c, an exact Debye susceptibility lambda/(1-i tau omega) instead has leading i lambda/(tau omega), hence cannot coincide at all frequencies with that finite-inertia model class. This does not exclude continuum baths, first-order effective equations, derivative readouts, feedthrough, constrained massless variables, or general nonlocal theories. The result is standard oscillator/response mathematics, not novel geometry.
 
-Develop a coupled *reachability-aware unfreezing and history-budget* policy: when a projected residual floor exceeds tolerance, select additional permitted geometric directions under explicit edit/work limits, certify the resulting residual and preserve exact rollback. Use rank-revealing conventional QR/SVD and greedy coverage controls; independently test nonlinear SPD metric observations and distinguish a linear local surrogate from actual curvature. Before arbitrary-cap deployment, handle insufficient capacity transactionally; compare with weighted checkpoint/replay and exact delta history. The separate AMG09 staged-reservation solver remains open.
+For the single damped oscillator, the positive-frequency spectral moment is
 
-[Round 20 — frozen-coordinate convergence and bounded rollback](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/7cb18bb56b642b88dae66ac0a465f70835e5591d/README.md)
+$$
+\int_0^\infty \omega\,\operatorname{Im}\chi_I(\omega)\,d\omega
+=\frac{\pi\lambda}{2\eta}.
+$$
+
+To see this directly, substitute u=sqrt(eta) omega into the rational integral; use int_0^infty u²/(u⁴+a u²+1) du = pi/(2 sqrt(a+2)), a=tau²/eta-2>-2. The Debye moment at finite cutoff Omega instead is
+
+$$
+\int_0^\Omega \omega\,\operatorname{Im}\chi_D(\omega)\,d\omega
+=\frac{\lambda}{\tau^2}(\tau\Omega-\arctan(\tau\Omega)),
+$$
+
+which diverges as Omega grows. The high-frequency distinction is measurable in principle for a specified physical probe; the dimensionless parameters tested below are NOT inferred from gravity observations.
+
+### 3. Actual benchmark
+
+Preregistered lambda=tau=1 in dimensionless units, eta=.01,.05,.1,.25,.5,1. 1001 frequency samples per eta over 1e-4..1e6, 6006 paired response samples. Log-frequency Simpson quadrature over 1e-10..1e6, 32768 and 65536 subdivisions. All eight checks pass: sampled passivity, negative time-domain pole real parts, both asymptotic checks, inertial moment, Debye cutoff moment, quadrature resolution, conventional oscillator equality. Maximum inertial moment relative discrepancy 6.3662e-5 (finite cutoff included); maximum quadrature relative discrepancy 1.7642e-14. Debye cutoff at 1e6 gives 999998.4292046762 (analytic 999998.4292046732). Inertia eta=.1 gives moment 15.7078632679 (analytic 15.7079632679). Numerical asymptotic magnitude slopes approach -2 and -1 respectively. All conventional oscillator differences zero by construction (same algebra, NOT independent physical evidence).
+
+| eta | Relative response difference at omega=1 | at omega=10 |
+|---:|---:|---:|
+|.01|0.00710651|0.1|
+|.05|0.03624997|0.46423835|
+|.1|0.07432941|0.74329415|
+|.25|0.2|0.96153846|
+|.5|0.44721360|0.99980006|
+|1|1|1.00498706|
+
+The relative difference is |chi_I-chi_D|/|chi_D|, not a gravitational strain or a measurement significance. The oscillator differs from first-order retention but is indistinguishable from the matched conventional oscillator. Therefore no new-gravity signal has been established. No fit, parameter estimation, observed data, full nonlinear action, or independent runtime replication. No gold promotion.
+
+Reproduce: node experiments/G05-response/benchmark.js
+- [Protocol](experiments/G05-response/PROTOCOL.md)
+- [Executable](experiments/G05-response/benchmark.js)
+- [Results](experiments/G05-response/results.json)
+
+### 4. Scientific next step
+
+Dynamical quadrupolar response and dissipation already occur in ordinary relativistic effective descriptions: [Steinhoff et al., Phys. Rev. D 94, 104028 (2016)](https://doi.org/10.1103/PhysRevD.94.104028), [Goldberger and Rothstein, Phys. Rev. D 73, 104030 (2006)](https://doi.org/10.1103/PhysRevD.73.104030). Do not use the new oscillator as evidence beyond GR.
+
+Next seek a healthy covariant nonlinear memory interaction with a coordinate-invariant observable. Derive the relevant action/constraints, backreaction, propagation, physical units, GR branch and effective-theory matching before observational fitting. A distinguishable prediction must survive ordinary nonlinear tidal-response and environment controls, and independent data and reproduction. No validated beyond-GR signal yet. AMG10-R and the separate staged-reservation research remain unchanged.
+
+[Round 21 — adaptive rollback depth](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/665679b522321157367a5623b3bc4e21e556ef2c/README.md)
