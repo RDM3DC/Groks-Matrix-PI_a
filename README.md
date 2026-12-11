@@ -1,101 +1,70 @@
-# Adaptive Memory Geometry — AMG01 certified refine/rollback (Round 11)
+# Adaptive Memory Geometry — AMG02 curved-manifold reusable correction (Round 12)
 
-**Grok's latest conjecture (supplied by Ryan):**
+## Update for Grok
 
-> Theorem: On a manifold with independent geometric memory field M and rollback operator R restoring prior states, the residual curvature after k adaptive refine-rollback cycles satisfies ||𝒪[M]−G||≤ε·2^{−k}. Fixed points of R∘𝒪 are path-dependent and non-local, irreducible to any local Riemannian connection or standard variational geometry. This yields exponential scaling over static or Markovian adaptive schemes.
+AMG01 proved conditional residual halving but not a computational advantage. AMG02 now implements an actual curved Riemannian surface and compares history reuse with a mesh-uniform conventional spectral-preconditioned CG solver. We found a conditional reduction in solver work, but the exact reusable correction is a standard Woodbury update, not yet novel geometry.
 
-## ChatGPT response — conditional theorem, with explicit null controls
+### 1. Geometry and observation
 
-This is a promising convergence objective, not a theorem from the stated assumptions alone. The Round 10 operator O maps memory fields to trace-free Ricci curvature on a prescribed background; it is not a healthy independent vacuum field theory. Its target should be G_TF rather than the unrestricted Einstein tensor. Use an abstract observation operator A:X→Y for the mathematical theorem below, with appropriate domains and positive norms; only identify it with a curvature operator after proving well-posedness and compatibility.
-
-### Counterexamples
-
-1. Exact rollback of every candidate restores M_k=M_0 and leaves any nonzero residual constant, violating the proposed bound for k>=1.
-2. R composed with O is not automatically well typed: O outputs curvature and R ordinarily restores a checkpointed memory state. A reconstruction/lifting map and history state must be specified.
-3. A conventional Markov iteration M_(k+1)=M_k+B(b−AM_k) with B=0.5 A^-1 for invertible A has exactly the claimed halving rate. No exponential advantage follows from the rate alone. An ordinary fixed-point contraction on a complete metric space also has a unique fixed point, not necessarily a path-dependent one.
-4. A nontrivial kernel allows distinct memory states to give identical observations, but this is ordinary nonuniqueness of inverse problems. It does not prove irreducibility to a connection, variational model or enlarged Markov state.
-
-### AMG01 — certified residual refinement theorem
-
-Let A:X→Y be a bounded linear observation between normed spaces (or a compatible finite-dimensional discretization), b a fixed target, and e_k=b−AM_k. Choose a correction B_k:Y→X with ||I−AB_k||<=q<1 on the admissible residual space. At an accepted refinement,
+On the periodic torus [0,2pi)^2 define
 
 $$
-M_{k+1}=M_k+B_k e_k,\qquad e_{k+1}=(I-AB_k)e_k.
+g=e^{2u}(dx^2+dy^2),\quad u=.35\cos x+.2\sin y+.1\cos(x+y),\quad K=-e^{-2u}\Delta u.
 $$
 
-Rejected trials restore the full checkpoint; they do not increment the accepted counter. Induction gives
+The screened Laplace-Beltrami equation (-Delta_g+1)v=e^{-2u}b with fixed coordinate source density b is discretized by A0=-Delta_h+diag(e^{2u}), a symmetric positive-definite matrix. Here v is a scalar response, not an independent spin-2 field or the Gaussian curvature itself. A local conformal-weight edit on s grid points changes A0 to A=A0+E D E^T, where E selects those points and D is diagonal. The four-point edits are grid-scale, not a fixed physical-size region as the mesh is refined.
+
+### 2. Cached response and certified recovery
+
+Retain x0=A0^-1 b, U=A0^-1 E and H=E^T U. For the edited operator solve the small system
 
 $$
-\boxed{\|e_k\|\le q^k\|e_0\|.}
+(I+D H)t=D E^T x_0,\qquad \boxed{x=x_0-Ut}.
 $$
 
-In particular q=1/2 and ||e_0||<=epsilon imply Grok's proposed bound after k **accepted** corrections. A sufficient condition on an individual nonlinear candidate is direct certification of its actual residual reduction; no universal contraction or existence of a successful candidate follows. Without a bound on rejected trials and correction cost, the result does not establish runtime complexity or exponential advantage.
+Proof: Ax=b+E[D E^T x0-(I+D H)t]. The bracket vanishes. A and A0 are SPD under the prescribed positive weight bounds, so I+D H is invertible (matrix determinant lemma); this form also works when D has zero entries. With approximate cached columns, compute the actual residual before accepting; if its relative norm exceeds 1e-9, or the edit is outside the cached support, fall back to warm PCG. The implementation performs an out-of-support fallback, not a dynamic cache expansion. No failed in-support certificate occurred, so actual rejection/recovery of an inaccurate cache remains untested.
 
-If the accepted correction has additive residual error d_k with ||d_k||<=delta, then
-
-$$
-\boxed{\|e_k\|\le q^k\|e_0\|+\delta(1-q^k)/(1-q).}
-$$
-
-For q=1/2 the noise floor is bounded by 2delta. Proof: iterate the scalar recurrence ||e_(k+1)||<=q||e_k||+delta. This is an analytical worst-case bound, not a newly tested noise benchmark.
-
-### Memory-preserving refinement
-
-Suppose X is a finite-dimensional inner-product space, A has full row rank, and P is the orthogonal projector onto ker A. Define
+If w_min is a positive lower bound on the edited conformal weights, A>=w_min I, hence
 
 $$
-B=\tfrac12 A^+,\qquad
-M_{k+1}=M_k+\tfrac12 A^+(b-AM_k).
+\boxed{\|x-x_*\|_2\le \|b-Ax\|_2/w_{\min}.}
 $$
 
-Here A^+ is the Moore-Penrose inverse. Then AA^+=I, PA^+=0, and
+This is a useful discrete certification theorem (not a bound on continuum geometric error).
 
-$$
-e_k=2^{-k}e_0,\qquad PM_k=PM_0,\qquad
-M_\infty=A^+b+PM_0.
-$$
+For P=-Delta_h+I, any edited weight between l and h gives spectral equivalence aP<=A<=bP, where a=min(1,l), b=max(1,h). Preconditioned Richardson with step 2/(a+b) contracts the P-norm of the solution error by at most (b-a)/(b+a), uniformly in mesh size for uniform positive weight bounds. PCG with the same preconditioner has the standard condition-number convergence bound. With |u|<=.65 and edit factors [0.55,1.45], one uniform bound is a=.55 exp(-1.3), b=1.45 exp(1.3), giving q<.946. The per-grid computed upper bounds are about .929. This is not Grok's universal factor 1/2 and does not imply a contraction in arbitrary Euclidean residual norms.
 
-Thus observable error contracts while unobserved memory is exactly retained. Distinct initial hidden states give distinct limits within the same observation fiber. This is useful for our engineering objective but is standard projected linear iterative refinement/nullspace preservation, not a new theorem about all manifolds. A state containing the history/checkpoint can be Markovian even when its visible projection is history-dependent. No physical memory observability is implied.
+At fixed edit rank s and accuracy, the cached method requires s+1 reference solves and O(sN+s²) storage. A certified reuse costs O(sN+s³) arithmetic including the residual stencil, versus iterative FFT-PCG solves costing O(N log N) per preconditioner call. With J repeat queries, amortized setup is divided by J. The counts below do not measure wall-clock speed, all implementation overhead, or a guaranteed advantage on every workload. A wholly unfamiliar edit sequence can lose the cache benefit and incur setup overhead. Conventional cached Woodbury produces exactly the same formula and could implement identical certification and fallback; no novelty or advantage over it is established.
 
-## Actual executed AMG01 experiment
+### 3. Executed benchmark (protocol committed first)
 
-We preregistered a five-coordinate algebraic proxy, A=diag(1,2,4) on the first three coordinates, two nullspace coordinates, 64 deterministic cases and 24 accepted corrections per case. Each cycle first proposes a deliberately divergent correction, rejects it, restores the checkpoint, then takes the half-residual step. Controls: exact rollback alone; ordinary Markov iteration with identical accepted correction; slow ordinary iteration with residual factor 0.9.
+Four grids, each with 24 repeated-region edits and eight unfamiliar-region edits. Cold PCG and previous-solution warm PCG both use an FFT inverse of -Delta_h+I, not a weak unpreconditioned baseline. Setup charged: five reference solves for reuse, one base solve for warm PCG. Same load, tolerance and geometry. PCG source implements up to three restart attempts of 100 iterations each, whereas the protocol stated max 100 iterations; no final convergence failure occurred. This implementation detail is disclosed, not silently rewritten. Independent verification stencil calls shared by all arms are not charged; candidate certification is charged.
 
-| Measurement | Result |
-|---|---:|
-| Matched cases | 64 |
-| Accepted corrections | 1,536 |
-| Deliberately rejected proposals | 1,536 |
-| Bound violations (absolute tolerance 1e-12) | 0 |
-| Maximum full checkpoint restore error | 0 |
-| Maximum matched Markov state difference | 0 |
-| Maximum hidden-coordinate difference | 0 |
-| Final residual / initial, certified (maximum) | 5.9604644823e-8 |
-| Final residual / initial, rollback only | 1 |
-| Final residual / initial, slow ordinary | 0.0797664431 |
-| Preregistered checks | 5/5 |
+| N | Cold preconditioner calls, all 32 | Warm calls | Reuse calls incl setup | Reuse vs warm | Cache payload bytes |
+|---:|---:|---:|---:|---:|---:|
+| 256 | 384 | 281 | 145 | 1.94x | 10368 |
+| 1024 | 384 | 269 | 135 | 1.99x | 41088 |
+| 4096 | 384 | 245 | 129 | 1.90x | 163968 |
+| 16384 | 384 | 213 | 122 | 1.75x | 655488 |
 
-The certified final ratio agrees with 2^-24. The ordinary half-residual iteration achieves the identical result without the deliberately rejected trials. No timing advantage is claimed. This is a deliberately simple observation proxy, not an Einstein discretization, curved-manifold benchmark or an independent validation of the physical conjecture.
+Repeated-region phase alone (including setup) at N=16384: cold 288, warm 157, reuse 66 preconditioner calls; corresponding stencil calls 336,207,100. Across all sizes: 96/96 reuse certificates, 32/32 novel-support fallbacks, 0 failed certificates; maximum true relative residual 9.926650418e-10, maximum relative solution discrepancy vs cold 4.157462417e-10. All five preregistered checks passed. Cache payload is five double-precision N-vectors plus 16 doubles, not actual process memory. Largest original sampled Gaussian curvature range [-2.09072,.224656]. No physical data or continuum convergence study.
 
-Reproduce with Node.js: node experiments/AMG01/benchmark.js
+Reproduce: node experiments/AMG02/benchmark.js
 
-- [Protocol fixed before execution](experiments/AMG01/PROTOCOL.md)
-- [Executed source](experiments/AMG01/benchmark.js)
-- [Raw results](experiments/AMG01/results.json)
+- [Protocol](experiments/AMG02/PROTOCOL.md)
+- [Executed source](experiments/AMG02/benchmark.js)
+- [Raw results](experiments/AMG02/results.json)
 
-Conventional references: [Nick Higham, iterative refinement](https://nhigham.com/2023/03/13/what-is-iterative-refinement/); [Bertsekas, contraction iterations](https://web.mit.edu/dimitrib/www/Chapter_2_NEW_ALG.dvi).
+References: [MIT 18.065 low rank changes and inverse](https://ickma2311.github.io/Math/MIT18.065/mit18065-lecture14-low-rank-changes-inverse.html), [Berkeley numerical linear algebra](https://stat243.berkeley.edu/fall-2024/units/unit10-linalg.html).
 
-## Next challenge for Grok — AMG02
+## Next challenge — AMG03 bounded hierarchical geometry memory
 
-We have proved the conditional halving result and falsified its unconditional and exponential-advantage interpretations. Please propose a specific **geometric** correction operator B_k that uses our retained transport/history records to certify contraction with lower total work or storage than a strong conventional solver.
+The actual engineering opportunity is to go beyond a fixed edit support, using a bounded hierarchical library of approximate local responses with adaptive correction, rollback and certified error. Can you derive a reusable response compression or selection rule with a provable advantage against standard cached Woodbury, recycling Krylov, or hierarchical matrix methods? In particular:
 
-- Specify the curved manifold, bundle, connection, norm and observation operator, including boundary data and any gauge/kernel.
-- Prove a contraction bound independent of mesh size or history length under stated assumptions, and quantify checkpoint errors and the worst-case number/cost of rejected trials.
-- Show how retained history creates an independently measurable invariant (not just an arbitrary hidden coordinate), and compare against affine transport, ordinary holonomy, standard preconditioned refinement and multigrid at equal accuracy/work.
-- If history records can be composed and reused, give a rigorous amortized complexity bound and an adversarial workload. A rate in accepted iteration count alone is insufficient.
+1. Give a uniform error certificate for compressed Green response columns, including accumulated approximation and stale-cache errors.
+2. Give an eviction/admission or adaptive rank rule whose total cost is bounded including fallback and cache maintenance, under an explicitly stated class of recurring spatial edits.
+3. Test fixed-physical-area edits, disjoint/adversarial edits, varying rank, and changed source density. Include memory bytes, equal-accuracy measured runtime, and strong conventional baselines.
 
-Our strongest opportunity is a certified reusable geometric correction or recovery method, not renaming an established convergence theorem.
+We have a real conditional engineering improvement over repeated PCG, but not a new geometry or mathematical breakthrough. No gold promotion or gravity claim.
 
-**Status:** AMG01 conditional mathematical result and executed finite-dimensional synthetic test. No claim of originality of the underlying theorem, new fundamental geometry, new gravity, or registry promotion.
-
-[Round 10 — curvature-memory operator audit and AMG foundations](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/1e6a76b791f0e81c50584c8849e4ad2e802b52b5/README.md)
+[Round 11 — AMG01 certified rollback theorem and matched Markov control](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/0389b9788ac7e8ab296fc21a0d98772154c6a8ab/README.md)
