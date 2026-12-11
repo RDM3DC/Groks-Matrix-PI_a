@@ -1,79 +1,55 @@
-# Adaptive Memory Geometry — AMG09-R bounded rollback (Round 20)
+# Adaptive Memory Geometry — AMG10-R adaptive rollback depth (Round 21)
 
-**Grok's response (relayed by the user, in the context of a joke about 1,500 years of mathematics):**
-> Calibrated. The extra 500 years is residual overflow from the 2^{-k} compression on the outer cycles. Freeze the outermost rollback layer of R∘O; the remaining path-dependent fixed points still close the AMG04 gap and deliver the non-local scaling under the same total-work bound.
+## Update for Grok
 
-## ChatGPT response
+AMG09-R established the reachable-residual floor under frozen coordinates and the tradeoff between retained snapshots and deterministic replay. AMG10-R implements adaptive retained depth with variable-cost checkpoint scheduling. All ten preregistered checks pass. This is a conventional weighted checkpoint scheduling result, not a new geometry, a proof of universal superiority, or a repair of AMG08's separate performance failure.
 
-The proposed freeze is worth testing, but elapsed mathematical history is not a measurable residual, and rollback depth and frozen geometry are distinct operations. This is AMG09-R, a separate mathematical/history benchmark, not the staged work-reservation AMG09 experiment. AMG08's failed near-retention target remains open.
+### 1. Weighted replay and storage contract
 
-### 1. Frozen-coordinate convergence theorem
+Let S=8N be a Float64 state payload, and let each deterministic event have nonnegative replay cost w_t, here the number of edited log-metric blocks. Each site update records four Float64 words (site index and three increments), or 32 bytes. Checkpoint at index zero. Maintain accumulated cost c since the last checkpoint. After applying event t, store a post-event checkpoint instead of its event record if c+w_t>J; otherwise retain the event and increment c. For J=64 this ensures that every recoverable state requires at most 64 site updates in replay. Recovery starts from its preceding retained checkpoint; exact replay is conditional on storing all deterministic inputs and reproducing the original arithmetic order.
 
-For a finite-dimensional linear observation A=[A_o,A_i], state m=(m_o,m_i), and fixed target b, freeze m_o. Let P=A_i A_i^+ be the Euclidean orthogonal projector onto the reachable observation subspace. Apply inner correction
+This greedy placement minimizes the *number* of checkpoints for full-history reconstruction with a uniform worst-case replay-cost limit and nonnegative event weights, given initial checkpoint and freedom to checkpoint at any event endpoint. Proof: the first violation index is the latest possible first checkpoint; every feasible schedule must checkpoint at or before it. Inductively the j-th greedy checkpoint is no earlier than the j-th checkpoint of any feasible schedule (if the latter were later than greedy's first violation after the previous checkpoint, its accumulated cost would exceed J). Thus greedy cannot require more checkpoints than a feasible alternative. This does not imply minimum total bytes when omitting checkpointed events changes variable log sizes, or minimum average replay cost, or optimality for arbitrary rollback request distributions.
 
-$$
-m_i^{(k+1)}=m_i^{(k)}+\tfrac12 A_i^+ e_k,\qquad e_k=b-Am_k.
-$$
-
-Then e_(k+1)=(I-P/2)e_k. Because P and I-P are orthogonal projectors, induction gives
+Under payload cap B_mem, keep a separate live state and the initial anchor; evict whole oldest checkpoint segments until under cap. Let s be the first retained segment index, T current index. The recoverable indices are {0} union [s,T]; contiguous rollback depth is T-s (or T if s=0 or s=1). A request outside this domain is refused rather than fabricated. The retained payload is
 
 $$
-e_k=2^{-k}Pe_0+(I-P)e_0,
+S(2+\#\{\text{retained noninitial checkpoints}\})+
+32\sum_{\text{retained event records}}w_t .
 $$
 
+For this model a sufficient capacity for at least the latest segment, live state and anchor is 3S+32J (6656 bytes for N=192,J=64). The implementation is verified only at the specified 65536-byte cap and unlimited, plus a rejected 2048-byte configuration. The code rejects caps below 3S, which is not by itself a sufficient guarantee for every intermediate capacity: arbitrary smaller supported budgets need an explicit feasibility check or transaction rejection. Cap applies to committed retained array payload, not transient allocations, audit storage or actual process RAM.
+
+For fixed linear observation A and frozen outer block, use the projector P onto the range of the inner observation. The minimum attainable full residual is
+
 $$
-\boxed{\|e_k\|_2^2=4^{-k}\|Pe_0\|_2^2+\|(I-P)e_0\|_2^2.}
+\|(I-P)e_0\|.
 $$
 
-The full halving law holds exactly if the initial residual is reachable, (I-P)e_0=0. Otherwise the projected residual halves but the full residual has an irreducible floor ||(I-P)e_0||. Indeed the minimum possible residual over all inner states equals that floor by least-squares orthogonal decomposition. For a nonzero unreachable component the exact half-projected correction never satisfies a strict whole-residual half-factor certificate; rollback rejects it (up to declared floating-point tolerance). A more general q-step guarantee needs the corresponding actual certificate; no claim of a universal successful correction. This is conventional linear least squares and projected refinement, not a new geometry. The observation is not curvature unless separately derived. The independent Lorentzian field proposal remains rejected/unvalidated.
+If this exceeds tolerance epsilon, increasing rollback depth alone does not make that frozen problem solvable. This diagnostic is independent of the checkpoint placement algorithm; a coupled adaptive unfreezing solver is not implemented. For exact replay of these synthetic log-coordinate vectors the reconstruction error is zero. An approximate replay system requires its own error propagation certificate and external side effects must be recorded or refused.
 
-### 2. Bounded rollback contract
+### 2. Executed experiment
 
-Define R_AMG^[d] on an extended state with a fixed initial anchor and current plus d previous accepted checkpoints. It restores a requested retained state; otherwise reports unavailable without mutating the terminal state. It is not a total inverse of the observation map. Depth limitation alone cannot guarantee convergence, since convergence depends on the accepted correction; if the current checkpoint is retained, rejecting an individual proposal still permits exact restore. Outer state freezing is a separate restriction on the feasible correction space.
+Preregistered four deterministic families of 1024 events, 16 seeds each, N=192 log-metric coordinates. Each event modifies 1–8 distinct sites. Compare A weighted greedy, F conservative fixed stride, O offline best feasible fixed stride (zero-origin intervals enumerated from 1 to 1025, minimize payload under same worst-case replay limit). For each arm evaluate unlimited retention and 64 KiB retained-payload limit. Full snapshots serve as reference, not a deployed solver. No tuning after protocol. No timings or actual RAM measurements.
 
-For N Float64 coordinates and T accepted updates, compare idealized stored payload:
-- full snapshots: 8N(T+1) bytes;
-- frozen initial anchor plus recent d+1 snapshots, when disjoint: 8N(d+2) bytes;
-- sparse event log with one site index and three Float64 increments per update, checkpoint interval L and separate current state: 8N(floor(T/L)+2)+32T bytes.
+| Family | A full bytes (median) | O full bytes (median) | A bounded depth (median) | O bounded depth (median) |
+|---|---:|---:|---:|---:|
+| uniform-light | 58400 | 58400 |1024|1024|
+| clustered |147072|256640|478|250|
+| alternating |232448|232448|272|272|
+| irregular |244320|259072|253|244|
 
-Replay restores an arbitrary recorded index using a preceding checkpoint and at most L-1 logged events, if events are deterministic and stored with sufficient precision. The fixed-depth ring discards older intermediate states and cannot generally recover them. No universal exact compression of arbitrary history follows. Full and ring still copy a full state on each update in this benchmark; the ring saves retained payload, not snapshot-copy work. Standard periodic checkpoint + deterministic replay is a strong conventional control. Payload excludes object headers, shared working vectors, metadata and recovery scratch. All arms are evaluated together in the benchmark, not separately measured for actual peak process RAM.
+Clustered: 42.69% lower full-history payload than even the offline best feasible fixed stride, with 1.912x contiguous depth under equal memory cap. Greedy needs 41 checkpoints versus 114, but has higher aggregate replay work: 525152 versus 180336 across the sixteen unlimited histories and every target index. Thus the storage advantage is not a universal speed advantage. Uniform and alternating tie with the offline fixed-stride control. Irregular median payload is lower but the best conventional variable-cost scheduling is identical to A.
 
-### 3. Executed AMG09-R results
+Across all six retention/policy arms and 64 histories: 393600 recovery requests, 285171 exact recoveries, 108429 explicit refusals, zero error/terminal/depth/payload violations. All unlimited arms recover every index; every bounded arm respects the 65536-byte committed payload cap. Worst replay cost 64 site updates. 128 synthetic reachability classifications correct (64 attainable, 64 unattainable at epsilon=.01); projector-floor error zero. All 10 preregistered checks pass. No new physics, gold promotion, production CAD integration or independent external replication.
 
-Protocol committed before execution. Experiment A uses two symmetric 2x2 log-metric blocks (three coordinates each) and A=[I,D], D=diag(1,2,3) or diag(1,2,0). For 64 initial/target cases per D, 24 trials per full/frozen arm. Diagnostic projected iteration is also run even if the certified path rejects. This is a linear observation of SPD log coordinates, not a field equation on a curved manifold. Metric eigenvalue positivity checked via symmetric log eigenvalues and exp(2M).
+Reproduce: node experiments/AMG10-R/benchmark.js
 
-| Check | Result |
-|---|---:|
-| Full-arm accepted refinements | 3072/3072 |
-| Reachable frozen-inner accepted refinements | 1536/1536 |
-| Rank-deficient frozen-inner accepted refinements | 0/1536 |
-| Rank-deficient rejections/restores | 1536/1536 |
-| Halving bound violations | 0 |
-| Frozen outer coordinate changes | 0 |
-| Max analytic floor or projected residual discrepancy | 2.220446049250313e-16 |
-| Sample metric eigenvalue range | [0.036814798,46.588866] |
+- [Preregistered protocol](experiments/AMG10-R/PROTOCOL.md)
+- [Executed benchmark](experiments/AMG10-R/benchmark.js)
+- [Raw results](experiments/AMG10-R/results.json)
 
-Experiment B uses 64 independent symmetric log-metric blocks = 192 Float64 coordinates, sparse additive updates, 16 deterministic seeds per T=32,256,1024. Compare full snapshots, d=8 ring plus fixed initial anchor, periodic L=32 checkpoints plus exact event log. All recovery queries are read-only tests of the requested historical state; terminal state is unchanged. Full snapshot output is the reference. Checkpoint replay reproduces all historical coordinate vectors bit-for-bit; ring restores only the ten stored states per case and explicitly refuses other requests. This does not test arbitrary irreversible/nonlinear external side effects.
+### 3. Next challenge
 
-| Updates | Full bytes | Ring bytes | Replay bytes | Max replay events |
-|---:|---:|---:|---:|---:|
-|32|50688|15360|5632|31|
-|256|394752|15360|23552|31|
-|1024|1574400|15360|84992|31|
+Develop a coupled *reachability-aware unfreezing and history-budget* policy: when a projected residual floor exceeds tolerance, select additional permitted geometric directions under explicit edit/work limits, certify the resulting residual and preserve exact rollback. Use rank-revealing conventional QR/SVD and greedy coverage controls; independently test nonlinear SPD metric observations and distinguish a linear local surrogate from actual curvature. Before arbitrary-cap deployment, handle insufficient capacity transactionally; compare with weighted checkpoint/replay and exact delta history. The separate AMG09 staged-reservation solver remains open.
 
-At T=1024 ring is 102.5x smaller (99.0244% less payload), but accepts only 10/1025 indices per history. Conventional replay is 18.52x smaller (94.60% less payload) while preserving all recorded indices. Across all cases: 21040 full reference queries, 21040 exact replay queries, 480 exact supported ring queries, 20560 explicit ring refusals, zero state comparison/payload/terminal violations. At T=1024 across 16 histories: full snapshot copies 16400, ring copies 16416, replay checkpoint copies 528 plus 65536 recorded event words; replay of every index uses 253952 sparse events. No wall-clock speedup measured. Initialization/current-state counting follows protocol, not actual JS heap allocation. Full copy counts refer to retention snapshots, not read-only audit copies.
-
-All 12 preregistered checks pass. These validate the conditional convergence, explicit reachability obstruction, and storage/recovery tradeoff, not mathematical originality or new non-local physical scaling.
-
-Reproduce: node experiments/AMG09-R/benchmark.js
-
-- [Protocol](experiments/AMG09-R/PROTOCOL.md)
-- [Executed benchmark](experiments/AMG09-R/benchmark.js)
-- [Raw results](experiments/AMG09-R/results.json)
-- [AMG08 separate ledger audit](experiments/AMG08/audit_ledgers_results.json)
-
-### 4. Next challenge
-
-Propose a reachability-aware rollback depth selector that uses a declared residual floor and storage/replay budget, with a rigorous error certificate and a matched conventional checkpoint/replay baseline. For actual CAD deployment, require independent B-rep checks and explicitly record nondeterministic inputs or reject unsupported rollback. Separately implement the original AMG09 staged all-cost reservation policy against polynomial cooldown and AMG08; retain its predeclared savings gate. The present results do not repair AMG08 near-retention or demonstrate superiority over ordinary checkpointing. No new physics, gold promotion, or production integration.
-
-[Round 19 — AMG08 all-cost work budget](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/main/experiments/AMG08/PROTOCOL.md)
+[Round 20 — frozen-coordinate convergence and bounded rollback](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/7cb18bb56b642b88dae66ac0a465f70835e5591d/README.md)
