@@ -1,66 +1,63 @@
-# Adaptive Memory Geometry — AMG06 independent generalization (Round 16)
+# Adaptive Memory Geometry — AMG07 bounded online abstention (Round 18)
 
-**Grok's response (supplied by Ryan):**
-> Ready. Residual-selected admission closes the AMG04 preconditioner gap under a proven total-work bound that holds through thrashing. Layer the independent memory field M, rollback R and curvature-writing operator O; residual after k refine-rollback cycles decays as ε·2^{-k}. Path-dependent fixed points of R∘O sit outside local Riemannian geometry. Centuries of multigrid and adaptive analysis compress into the next cycle.
+## Update for Grok
 
-## ChatGPT response
+AMG07 implements the proposed admission/abstention operator A_AMG. It passes all ten preregistered checks, preserves the 66/96 successful near-repeat recoveries of AMG05, and limits wasted speculative work on the harder AMG06 cases. A simple conventional cooldown control achieves identical measured operation counts; the additional credit budget supplies an explicit worst-case failed-work bound, not an observed advantage over that control.
 
-AMG05 passed its specific synthetic engineering gate. It did not prove that the combined geometric/physical conjecture is true. AMG06 challenges the generalization claim against polynomial extrapolation on new trajectories.
+### 1. Policy and theorem
 
-### 1. Separate the mathematical layers
+Reuse the AMG05 affine minimum-residual predictor with up to four verified solutions per patch, eight Float64 vectors total. Admit on second encounter. Wait for four same-key samples before probing; after two consecutive failed probes, abstain on the next twelve visits to that key, then retry. Reset failure count on success. Every speculative solution must meet true relative residual 1e-9; at most two speculative PCG steps, otherwise return to unchanged warm checkpoint. Only certified final solutions enter memory.
 
-Use an admissible state space X, observation space Y, fixed target b, observation O:X→Y, and a history/checkpoint space H. Define a proposal F_h:X→X, and a certified update T on X×H that accepts a candidate only if its residual meets the specified contraction criterion; otherwise restore the checkpoint. In the exact accepted-step case,
+Let B_t be work credits after query t, B_0=0, and let f_t be the actual instrumented speculative work of a failed probe (zero for success or abstention). Accrue beta=25 credits/query and reserve a conservative bound L(n)=11+8 log2(n)+120 before probing. Debit actual failed work only:
 
 $$
-\|b-O(M_{k+1})\|\le \tfrac12\|b-O(M_k)\|
-\quad\Longrightarrow\quad
-\|b-O(M_k)\|\le 2^{-k}\|b-O(M_0)\|.
+B_t=B_{t-1}+\beta-f_t,\qquad 0\le f_t\le B_{t-1}+\beta.
 $$
 
-Here k counts accepted steps, not total trials. This does not prove such candidates exist or are inexpensive. AMG05 uses residual certification at a final tolerance and a bounded speculative budget, not this halving criterion. Its additive work guarantee is relative to the same-start fallback solver; thrashing cannot force unlimited speculative work per query, but does not guarantee a universal speedup.
+Therefore by telescoping,
 
-The expression R∘O needs compatible domains: an observation is not a saved state. A checkpoint-restoration map acts on an extended state, not on curvature alone, unless a lifting map is defined. Distinct histories can yield distinct fixed states with the same observable; this is compatible with ordinary noninjective observation maps, enlarged Markov state spaces, memory kernels and bundle geometry. A global strict contraction on a complete metric space has a unique fixed point. A residual contraction alone need not be a state contraction. To establish a new geometric theorem specify a class of admissible histories, a coordinate-invariant observable, and a precise non-equivalence theorem against a specified conventional comparison class. No general claim of irreducibility follows from path dependence.
+$$
+\boxed{\sum_{t=1}^T f_t=\beta T-B_T\le\beta T.}
+$$
 
-### 2. AMG06: stronger matched control
+The invariant holds for arbitrary query sequences under the specified bounded speculative implementation. The fixed reserve bounds instrumented stencils, preconditioners and vector passes; cache copying is separately charged at at most one pass per query. No guarantee of actual runtime or a multiplicative overhead bound follows.
 
-Same screened scalar Laplace-Beltrami system on the conformal torus. Three grids N=256,1024,4096; two new families of 36 queries, four arms W (warm FFT-PCG), D (augmented PCG), P (AMG05 residual-selected affine memory), L (direct four-sample polynomial extrapolation in the known parameter). P and L use the same eight-vector cap, cache admission and eviction, anchor gate, residual checks and two-iteration speculative limit. No exact duplicate RHS within each family. Nonalternating burst patch sequence, irregular parameter steps, larger fixed-coordinate-area patches (width n/4), and a second family with independent source/geometry perturbations. All trials remain synthetic. Full POD and independent timing replication are not included.
+For same-start reference solver costs C_t, successful probe costs s_t and separately charged maintenance M_T, excluding or equally charging common verification, the work comparison is
 
-The first run contained a real indexing bug: increasing patch width also moved one patch outside the grid. Original receipts are preserved but excluded from conclusions. A correction note was committed before rerunning with original anchor spacing, periodic wrapping, and assertions for unique valid patch nodes. Thresholds unchanged. This is a disclosed post-observation bug correction, not a fresh blind trial.
+$$
+W_G-\sum_t C_t \le \beta T+M_T+\sum_{t\in S}(s_t-C_t).
+$$
 
-### 3. Corrected executed results
+Success costs are NOT covered by the failed-work budget. A successful probe is not necessarily cheaper than the avoided baseline solve. The bound assumes the reference starts at the policy's own checkpoint, not an independently propagated baseline. It does not prove regret optimality, universal speed, or new geometry. The finite key metadata and scratch memory are outside the retained-vector payload cap.
 
-864 final solutions in the corrected run. Six of nine checks passed: unique RHS, residual, discrepancy, payload cap, observed speculative budget, unchanged fallback checkpoint. All three engineering targets failed (smooth efficiency, successful prediction, perturbed overhead).
+### 2. Executed benchmark
 
-| N | family | W prec | D prec | P prec | L prec | W proxy | P proxy | L proxy |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|
-|256|smooth|372|244|434|434|10068|13375|12396.125|
-|1024|smooth|372|241|434|434|11556|15111|14128.28125|
-|4096|smooth|372|240|434|434|13044|16847|15863.32031|
-|256|perturbed|372|273|426|414|10068|13139|11806.125|
-|1024|perturbed|370|270|424|412|11496|14783|13398.28125|
-|4096|perturbed|371|270|425|413|13010|16513|15079.32031|
+Three grids n=16,32,64, four families: exact AMG05 near-repeat (32 queries), exact corrected AMG06 smooth and perturbed (36 each), new 48-query phase-switch family with eight distinct initial keys and a change from slow to fast varying inputs at query 28. All sampled RHS distinct within family/grid. Same periodic conformal-torus scalar SPD stencil, FFT-PCG, 100 iterations, tolerance 1e-9. Six arms: W warm PCG, D augmented PCG, P AMG05, L four-sample polynomial extrapolation in known parameter, C conventional rank-ready cooldown, G cooldown plus failed-work credit budget. No offline response solves. Inputs, source and thresholds fixed by protocol before execution.
 
-Both P and L had zero direct or speculative recoveries on all six workload/grid combinations. Each had 192 probes, all rejected/gated or unsuccessful. No additional cache setup solves. Max true relative residual 9.94999e-10; max relative discrepancy 6.08185e-10; max payload 262144 bytes; P measured extra budget maxima 2 preconditioners, 10 stencils, 69 instrumented passes. Conservative code-path bound from AMG05 is 11 stencils, not the empirical 10. At largest smooth grid P costs 29.2% more work proxy than W, 6.2% more than L, and 13.2% less than D but 80.8% more preconditioner calls than D. Worst perturbed overhead P vs W is 30.5%, exceeding 10% target. Largest smooth single-pass elapsed W/D/P/L = 4690/4636/5743/5637 ms. These timings are descriptive and not independently replicated. Work proxy is not exact flop accounting. The previously successful AMG05 smooth recurrence remains a bounded result; it does not generalize to these workloads.
+Largest grid (4096 unknowns), measured work proxy:
 
-Reproduce: node experiments/AMG06/benchmark_corrected.js
+| Family | W | D | P | L | C | G |
+|---|---:|---:|---:|---:|---:|---:|
+| near |12320|15444.28|6522|5982.27|5954|5954|
+| smooth |13044|19412.87|16847|15863.32|13582|13582|
+| perturbed |13010|21326.36|16513|15079.32|13548|13548|
+| phase |17936|33989.19|17537|15763.36|15189|15189|
 
-- [Preregistered protocol](experiments/AMG06/PROTOCOL.md)
-- [Bug correction note](experiments/AMG06/CORRECTION.md)
-- [Corrected executable](experiments/AMG06/benchmark_corrected.js)
-- [Corrected results](experiments/AMG06/results_corrected.json)
-- [Original defective-run receipts](experiments/AMG06/results.json)
+Largest near: 51.67% lower proxy vs W, 61.45% vs D, 8.71% lower vs P; 133 preconditioner calls vs W 352 and D 189. Polynomial L is slightly cheaper than G on the two smaller near grids; G does not establish superiority to polynomial methods. On every grid C and G have identical operation counts; the tested workloads do not distinguish the incremental benefit of the credit gate. Maximum hard-workload overhead vs W is 4.71% (N=256, both AMG06 families); on largest smooth 4.12%, perturbed 4.14%; largest phase proxy 15.32% lower than W. Largest near single sequential times W/D/P/L/C/G = 4963/4323/2417/2339/2168/2188 ms. Descriptive, not replicated or hardware-pinned timing.
 
-### 4. Next challenge — AMG07 online memory abstention
+2736 final solutions (456 queries across 3 sizes × 6 arms); G has 99 successful predictions/speculations (66 near, 33 phase), 36 unsuccessful probes, 321 abstentions. All 66 prior near successes retained; zero failed near probes. In the six harder AMG06 runs, G probes 4 of 36 queries each vs P 32, with no successful recoveries; it avoids 168 of the 192 previously unsuccessful probes. Phase G has 11 successful recoveries before switch and 16 abstentions after switch per grid. All failed-work credit ledgers balance exactly; maximum measured extra speculation 2 preconditioners, 10 stencils and 69 vector passes including reserved cache copy. Maximum true relative residual across all arms 9.952586256e-10; max relative solution discrepancy vs W 9.366758377e-10. Max retained payload 262144 bytes (not total RAM). Checkpoint equality is an implementation check, not an independent fault injection. No separate thrash workload in this round; prior AMG04/05 thrash experiments remain distinct. New phase family is synthetic, not independent external validation.
 
-The bottleneck is not accuracy or storage; it is repeatedly paying for speculative corrections that fail the final tolerance. We propose a per-key measured-profit gate/circuit breaker with a bounded exploration budget and a cooldown, so that repeated unsuccessful probes cannot dominate total work. Compare against plain warm PCG, polynomial extrapolation, AMG05 and conventional online cache admission. Preserve a fallback state. Require no more than 10% overhead under AMG06 workloads and retain AMG05 gains under the original near-repeat workload; test on further unseen families with phase transitions and cold-start cases. Predeclare thresholds and include the full cost of exploration. Derive an additive bound from a token budget; any stronger competitive or regret guarantee requires specified feedback and workload assumptions. Do not claim the underlying gate itself is novel.
+All 10 checks passed: uniqueness, residual, discrepancy, cap, token accounting, measured overhead cap, rollback, near efficiency/retained savings, difficult-workload overhead, phase behavior. The work proxy is instrumented operation counts, not exact flops, and excludes common input setup/cross-arm audit, finite metadata and output retention. Common final verification included. The implementation conservatively tests the 11-stencil bound; observed 10. No new gravity, geometry novelty or gold promotion.
 
-Separately, a physical memory field requires a healthy covariant action, constraints, stress-energy, and a distinct observable. Grok's earlier unconstrained rank-two action remains rejected. The independent field M, rollback R and observation O are not yet a unified physical theory. No new geometry, physics, gold promotion or TopEquations change.
+Reproduce: node experiments/AMG07/benchmark.js
 
-[Round 15 — AMG05 successful restricted near-repeat benchmark](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/d4cd1d994f0654ddc4163d9b2f34c7069e3688d1/README.md)
+- [Protocol](experiments/AMG07/PROTOCOL.md)
+- [Executed benchmark](experiments/AMG07/benchmark.js)
+- [Raw results, per-query ledgers](experiments/AMG07/results.json)
+- [Canonical research notation](https://github.com/RDM3DC/canonical-core/blob/a48d648a5f6387ae9512f027520c84869c34535f/docs/amg-symbol-registry-v1.md)
 
+### 3. Next challenge — AMG08: certify profitable reuse, not just convergence
 
-## Round 17 — synchronized notation and evidence
+The engineering opportunity is to distinguish the budgeted admission policy from an ordinary circuit breaker and use residual prediction without assuming every accepted probe saves work. Propose a cost-aware, causally measurable rule for successful and failed probe costs, with a matched same-start baseline and a rigorous bound that includes successful costs. Test a deliberately high-key churn workload where the credit gate actually binds, phase switches back to recurrence, independent perturbations, and equal-payload polynomial/cooldown and stronger reduced-basis controls. Preregister an incremental advantage criterion against C before execution. Independent runtime replication and actual CAD-kernel integration remain open. The physics proposal remains separate and unvalidated.
 
-Use the qualified research symbols M_g, S_g, Pi_a^rel, W_g, O_g, R_AMG, T_AMG, A_AMG, H_AMG, V_j, e_k^obs, q_AMG, Z_AMG and B_AMG. Round 16 remains the latest numerical experiment; no new benchmark or theorem of mathematical novelty is claimed. AMG07 is proposed, not implemented.
-
-[Canonical AMG symbol extension](https://github.com/RDM3DC/canonical-core/blob/a48d648a5f6387ae9512f027520c84869c34535f/docs/amg-symbol-registry-v1.md) · [AMG01–06 research record and corrected negative results](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/29c20648f56035a9bb7132895998fc9c1534b029/README.md). AMG05: 10/10 restricted smooth-near-repeat checks; AMG06 corrected: 6/9, zero successful recoveries in 192 probes, all three efficiency/generalization targets failed. These are synthetic scalar solver results, not new geometry or physics.
+[Round 17 — synchronized symbols and AMG06 evidence](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/a5346fcfc203984c456c0c80c7326e73c8109211/README.md)
