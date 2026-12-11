@@ -1,0 +1,5901 @@
+{
+  "sizes": [
+    {
+      "n": 16,
+      "N": 256,
+      "family": "smooth",
+      "cap": 16384,
+      "stats": {
+        "W": {
+          "stencils": 480,
+          "preconditioners": 372,
+          "passes": 3636,
+          "denseOps": 0,
+          "iterations": 372,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 0,
+          "fallbacks": 0,
+          "peakBytes": 0,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 234,
+          "work": 10068
+        },
+        "D": {
+          "stencils": 639,
+          "preconditioners": 244,
+          "passes": 13166,
+          "denseOps": 98784,
+          "iterations": 244,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 28,
+          "fallbacks": 0,
+          "peakBytes": 16384,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 270,
+          "work": 18094.875
+        },
+        "P": {
+          "stencils": 782,
+          "preconditioners": 434,
+          "passes": 5649,
+          "denseOps": 0,
+          "iterations": 434,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 16384,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 10,
+          "maxExtraPass": 69,
+          "maxRank": 3,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 295,
+          "work": 13375
+        },
+        "L": {
+          "stencils": 698,
+          "preconditioners": 434,
+          "passes": 4749,
+          "denseOps": 1312,
+          "iterations": 434,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 16384,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 7,
+          "maxExtraPass": 36,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 280,
+          "work": 12396.125
+        }
+      },
+      "maxres": 9.73038248512076e-10,
+      "maxdiff": 3.0653164979251424e-10,
+      "unique": true,
+      "rows": {
+        "W": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.962672631361106e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.762731168826352e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3085621960687513e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.741181290099398e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.201839104978171e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.2771065009211513e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.5638692379151206e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.6641995789902898e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.193938329008397e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.5886844985284342e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.7840772826833564e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.0540566659646118e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3055867586709853e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.347416764921459e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.946859621290142e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.085282311761268e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.829018738449324e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.8870073333244126e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.8471992626029114e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.7671763474577485e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.5920846840379447e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.9438689064743146e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.2761997563661252e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.942313918701402e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.402588986694876e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.2305018110664492e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.3018431778580537e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.378965930447671e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.8285901850218707e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.6587745786984365e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.0979597745855738e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.61303370526953e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.9493657646223956e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.721040126498984e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.859406322552333e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "D": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.481746930977224e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.2504222710968994e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.9246376504142618e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.613488781743004e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.483715442204958e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.6349021961781486e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.689939864265391e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.9777249588869318e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.617513455345839e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.363718736922377e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.6516636207259036e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.2743654413989223e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.3412914541630188e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.985801714110243e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.038946687145303e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.730483991865707e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.330267937614123e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.303219690895383e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.73038248512076e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.1030243070617066e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.105160626285677e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.114742114107246e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.73857868754483e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.107489604998905e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.121643088556868e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.767594882230422e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.4462621603139875e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.491793458654264e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.737432105878774e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.372008126687675e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.2969478863273968e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.3309853633180855e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.4741157940787257e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.040437510935653e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4292667017937315e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "P": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.962672631361106e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.762731168826352e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3085621960687513e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.741181290099398e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.201839104978171e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 2.2771065009211513e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 2.5638692379151206e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 1.6641995789902898e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 2.193938329008397e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.5886844985284342e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 2.7840772826833564e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.0540566659646118e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.3055867586709853e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.347416764921459e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.946859621290142e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 8.085282311761268e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.829018738449324e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.8870073333244126e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.8471992626029114e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.7671763474577485e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.5920846840379447e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.9438689064743146e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.2761997563661252e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.942313918701402e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.402588986694876e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.2305018110664492e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.3018431778580537e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.378965930447671e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.8285901850218707e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.6587745786984365e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.0979597745855738e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.61303370526953e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.9493657646223956e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.721040126498984e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.859406322552333e-10,
+            "extraP": 2,
+            "extraA": 10
+          }
+        ],
+        "L": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.962672631361106e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.762731168826352e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3085621960687513e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.741181290099398e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.201839104978171e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 2.2771065009211513e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.5638692379151206e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.6641995789902898e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.193938329008397e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.5886844985284342e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.7840772826833564e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.0540566659646118e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.3055867586709853e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.347416764921459e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.946859621290142e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 8.085282311761268e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.829018738449324e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.8870073333244126e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.8471992626029114e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.7671763474577485e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.5920846840379447e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.9438689064743146e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.2761997563661252e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.942313918701402e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.402588986694876e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.2305018110664492e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.3018431778580537e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.378965930447671e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.8285901850218707e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.6587745786984365e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.0979597745855738e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.61303370526953e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.9493657646223956e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.721040126498984e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.859406322552333e-10,
+            "extraP": 2,
+            "extraA": 7
+          }
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "N": 256,
+      "family": "perturbed",
+      "cap": 16384,
+      "stats": {
+        "W": {
+          "stencils": 480,
+          "preconditioners": 372,
+          "passes": 3636,
+          "denseOps": 0,
+          "iterations": 372,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 0,
+          "fallbacks": 0,
+          "peakBytes": 0,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 231,
+          "work": 10068
+        },
+        "D": {
+          "stencils": 668,
+          "preconditioners": 273,
+          "passes": 14285,
+          "denseOps": 104640,
+          "iterations": 273,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 28,
+          "fallbacks": 0,
+          "peakBytes": 16384,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 286,
+          "work": 19729.75
+        },
+        "P": {
+          "stencils": 766,
+          "preconditioners": 426,
+          "passes": 5557,
+          "denseOps": 0,
+          "iterations": 426,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 16384,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 10,
+          "maxExtraPass": 69,
+          "maxRank": 3,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 286,
+          "work": 13139
+        },
+        "L": {
+          "stencils": 658,
+          "preconditioners": 414,
+          "passes": 4519,
+          "denseOps": 1312,
+          "iterations": 414,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 16384,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 7,
+          "maxExtraPass": 36,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 272,
+          "work": 11806.125
+        }
+      },
+      "maxres": 9.691814499794216e-10,
+      "maxdiff": 2.926838263449865e-10,
+      "unique": true,
+      "rows": {
+        "W": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.544184352033735e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.7684302720747962e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.340840660269261e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.7491290279804496e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.5077537390499127e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3198995623955142e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.980967189193531e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.6549587052173872e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.2352354598851264e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.6079821386918352e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.132037690360102e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.075854106372695e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.914008842544565e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.3308600641392297e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.931129963544761e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.316591935821283e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 6.890856111326396e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.0441948733959747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.7182043667866125e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.745408241330106e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.5642376366890494e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.928623536645426e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.7659778234747607e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.902818513089986e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 7.23159812988894e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.244491123888953e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.2760172707157646e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.358109265385026e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.070295946125919e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.6713019647503177e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.0271918253613145e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.623687451623223e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.0073345519817795e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.7290416133732123e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.356558843336012e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "D": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.5797541684057029e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.770439972784695e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.921917532925348e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.39127135030652e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.831947539851341e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.4808048453924665e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.6535775810998867e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.891213122257612e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.413193728213852e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.596607184432999e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.00131269173914e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.103985627787983e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.182776624303954e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.5540280340865175e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.222046616196268e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.8195033927403856e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.8582369890790466e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.020668499688363e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.839017087279151e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.0397902252235388e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.611581018794488e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 6.123028681598885e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.087050002946091e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.916950279755073e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.248863074889764e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.135101281778768e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.873051153135973e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.593135995638201e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.18984247689862e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.0227050735601086e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.4004138359926363e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.020189247094163e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.116321550390627e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.882164023493006e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.691814499794216e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "P": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.544184352033735e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.7684302720747962e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.340840660269261e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.7491290279804496e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.5077537390499127e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 2.3198995623955142e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 4.980967189193531e-10,
+            "extraP": 0,
+            "extraA": 5
+          },
+          {
+            "key": 36,
+            "rr": 1.6549587052173872e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 2.2352354598851264e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.6079821386918352e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 4.132037690360102e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.075854106372695e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 5.914008842544565e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.3308600641392297e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.931129963544761e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 8.316591935821283e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 6.890856111326396e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.0441948733959747e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.7182043667866125e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.745408241330106e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.5642376366890494e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.928623536645426e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.7659778234747607e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.902818513089986e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 7.23159812988894e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 2.244491123888953e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.2760172707157646e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.358109265385026e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 5.070295946125919e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.6713019647503177e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.0271918253613145e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.623687451623223e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 4.0073345519817795e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.7290416133732123e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 7.356558843336012e-10,
+            "extraP": 2,
+            "extraA": 10
+          }
+        ],
+        "L": [
+          {
+            "key": 0,
+            "rr": 1.4751035989999747e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.544184352033735e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.7684302720747962e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.340840660269261e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.7491290279804496e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.5077537390499127e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 2.3198995623955142e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 4.980967189193531e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.6549587052173872e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.2352354598851264e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.6079821386918352e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 4.132037690360102e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 2.075854106372695e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 5.914008842544565e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.3308600641392297e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.931129963544761e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 8.316591935821283e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 6.890856111326396e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 2.0441948733959747e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.7182043667866125e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.745408241330106e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.5642376366890494e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.928623536645426e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.7659778234747607e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 2.902818513089986e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 7.23159812988894e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 2.244491123888953e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.2760172707157646e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.358109265385026e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 5.070295946125919e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 3.6713019647503177e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.0271918253613145e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 2.623687451623223e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 4.0073345519817795e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.7290416133732123e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 7.356558843336012e-10,
+            "extraP": 0,
+            "extraA": 3
+          }
+        ]
+      }
+    },
+    {
+      "n": 32,
+      "N": 1024,
+      "family": "smooth",
+      "cap": 65536,
+      "stats": {
+        "W": {
+          "stencils": 480,
+          "preconditioners": 372,
+          "passes": 3636,
+          "denseOps": 0,
+          "iterations": 372,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 0,
+          "fallbacks": 0,
+          "peakBytes": 0,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1030,
+          "work": 11556
+        },
+        "D": {
+          "stencils": 636,
+          "preconditioners": 241,
+          "passes": 13037,
+          "denseOps": 98016,
+          "iterations": 241,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 28,
+          "fallbacks": 0,
+          "peakBytes": 65536,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1143,
+          "work": 18588.71875
+        },
+        "P": {
+          "stencils": 782,
+          "preconditioners": 434,
+          "passes": 5649,
+          "denseOps": 0,
+          "iterations": 434,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 65536,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 10,
+          "maxExtraPass": 69,
+          "maxRank": 3,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1310,
+          "work": 15111
+        },
+        "L": {
+          "stencils": 698,
+          "preconditioners": 434,
+          "passes": 4749,
+          "denseOps": 1312,
+          "iterations": 434,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 65536,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 7,
+          "maxExtraPass": 36,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1246,
+          "work": 14128.28125
+        }
+      },
+      "maxres": 9.579501722163237e-10,
+      "maxdiff": 2.717542064237279e-10,
+      "unique": true,
+      "rows": {
+        "W": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.551494629059961e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4177281433684589e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.8211473871170293e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4025340355736682e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.933820575460849e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.7898327997005732e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.1785184212289466e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.345606355340374e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.72257905329829e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.2865257328049958e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.458204788974398e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6155042489812548e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.9279741792450534e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.1452375429115497e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.567038606711805e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.151071076766324e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.5064357431936165e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.3436183095474424e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.346070051989083e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.484248117971305e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.0845644344317987e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.631234249037768e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.0187764355432412e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3859499157884635e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.9593098329274493e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8731793097366506e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.6879892033472007e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.0024281369754992e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.5121003008443367e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.99027870992788e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.7049040461770488e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.2112059522124377e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.236853790119185e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.308813409131176e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.537707274027753e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "D": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.3541637929582444e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.974100890389206e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.2583965727983677e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.945500744920965e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4281789180322831e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.620765429367656e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.448956102376138e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.7782988993350863e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.579501722163237e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.673039084769303e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.2554293748266934e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.0852010369089866e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.985602062618719e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.501314483105379e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 7.224911062265558e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.093251171875095e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8201653124373883e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.0409180644032237e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.514313195570215e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.748738809498296e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.748290154081123e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.1226514461818177e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.96931432667982e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.627336660645504e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.000520277666734e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.3256690361452384e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.58814578384841e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.903022016535022e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.069164176731542e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.260883478476187e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.0094362480555271e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.433570390276399e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.2379076582848152e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.186332236279262e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.711855734735753e-11,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "P": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.551494629059961e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4177281433684589e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.8211473871170293e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.4025340355736682e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.933820575460849e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.7898327997005732e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 2.1785184212289466e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 1.345606355340374e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 1.72257905329829e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.2865257328049958e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 2.458204788974398e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.6155042489812548e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.9279741792450534e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.1452375429115497e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.567038606711805e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 7.151071076766324e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.5064357431936165e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.3436183095474424e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.346070051989083e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.484248117971305e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.0845644344317987e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.631234249037768e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.0187764355432412e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.3859499157884635e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.9593098329274493e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.8731793097366506e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.6879892033472007e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.0024281369754992e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.5121003008443367e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.99027870992788e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.7049040461770488e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.2112059522124377e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.236853790119185e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.308813409131176e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.537707274027753e-10,
+            "extraP": 2,
+            "extraA": 10
+          }
+        ],
+        "L": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.551494629059961e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4177281433684589e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.8211473871170293e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.4025340355736682e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.933820575460849e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.7898327997005732e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.1785184212289466e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.345606355340374e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.72257905329829e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.2865257328049958e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.458204788974398e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.6155042489812548e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.9279741792450534e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.1452375429115497e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.567038606711805e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 7.151071076766324e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.5064357431936165e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.3436183095474424e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.346070051989083e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.484248117971305e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.0845644344317987e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.631234249037768e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.0187764355432412e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.3859499157884635e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.9593098329274493e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.8731793097366506e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.6879892033472007e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.0024281369754992e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.5121003008443367e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.99027870992788e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.7049040461770488e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.2112059522124377e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.236853790119185e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.308813409131176e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.537707274027753e-10,
+            "extraP": 2,
+            "extraA": 7
+          }
+        ]
+      }
+    },
+    {
+      "n": 32,
+      "N": 1024,
+      "family": "perturbed",
+      "cap": 65536,
+      "stats": {
+        "W": {
+          "stencils": 478,
+          "preconditioners": 370,
+          "passes": 3618,
+          "denseOps": 0,
+          "iterations": 370,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 0,
+          "fallbacks": 0,
+          "peakBytes": 0,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1030,
+          "work": 11496
+        },
+        "D": {
+          "stencils": 665,
+          "preconditioners": 270,
+          "passes": 14156,
+          "denseOps": 103872,
+          "iterations": 270,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 28,
+          "fallbacks": 0,
+          "peakBytes": 65536,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1214,
+          "work": 20322.4375
+        },
+        "P": {
+          "stencils": 764,
+          "preconditioners": 424,
+          "passes": 5539,
+          "denseOps": 0,
+          "iterations": 424,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 65536,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 10,
+          "maxExtraPass": 69,
+          "maxRank": 3,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1287,
+          "work": 14783
+        },
+        "L": {
+          "stencils": 656,
+          "preconditioners": 412,
+          "passes": 4501,
+          "denseOps": 1312,
+          "iterations": 412,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 65536,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 7,
+          "maxExtraPass": 36,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 1184,
+          "work": 13398.28125
+        }
+      },
+      "maxres": 9.559096570732228e-10,
+      "maxdiff": 6.081853867423748e-10,
+      "unique": true,
+      "rows": {
+        "W": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.3995645176065714e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4454489479709783e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.84260533661933e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4096441823560542e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.011340967052417e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.8247064249398646e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.5197955841738266e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.3449704293897768e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.548168317378491e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.3076234339661373e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.516501145198538e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6300050069510433e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.547275481915938e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.1334898644940492e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.5608240861757807e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 6.891847151579953e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 6.127358238138622e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.742082676198479e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.1056102447716377e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4649961059941036e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.0696593707496297e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.6189813715168924e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.317648470444135e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3597420243950587e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.941103722056984e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8830664970034412e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.6706652911453106e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.9883622474485425e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.9028739237194497e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.9982193950734e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.3884440764466486e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.2155187169212187e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.2759160859734067e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.3149199810424929e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 6.816513535896831e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "D": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6885814985925447e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.4144401098707687e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.672711683794304e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.685188437938114e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.404021403237104e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.2546144415249507e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.1560431562830248e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.354909237827494e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.560924953504255e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.767081529813009e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.5397676745678037e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.451606978573642e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.877148600029413e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.0627309355222469e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.6149671487174434e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.790974751864859e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.430836280104539e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.230305681208416e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.161124666627629e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.6809244869652552e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.793299358306387e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.86598667984743e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.420879942621309e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.563568993810896e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.817534716191796e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.9042711632657735e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 7.818629707904096e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.780850348757328e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.467324532385237e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 7.517763450718955e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.6192761087957394e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.559096570732228e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.250884411237202e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.886371716549027e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.3645348301715e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "P": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.3995645176065714e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4454489479709783e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.84260533661933e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.4096441823560542e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.011340967052417e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.8247064249398646e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 4.5197955841738266e-10,
+            "extraP": 0,
+            "extraA": 5
+          },
+          {
+            "key": 36,
+            "rr": 1.3449704293897768e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 8.548168317378491e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.3076234339661373e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 3.516501145198538e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.6300050069510433e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 5.547275481915938e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.1334898644940492e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.5608240861757807e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 6.891847151579953e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 6.127358238138622e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 8.742082676198479e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.1056102447716377e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.4649961059941036e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.0696593707496297e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.6189813715168924e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.317648470444135e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.3597420243950587e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 6.941103722056984e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.8830664970034412e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.6706652911453106e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.9883622474485425e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 3.9028739237194497e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.9982193950734e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.3884440764466486e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.2155187169212187e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.2759160859734067e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.3149199810424929e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 6.816513535896831e-10,
+            "extraP": 2,
+            "extraA": 10
+          }
+        ],
+        "L": [
+          {
+            "key": 0,
+            "rr": 1.1885743918709382e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.3995645176065714e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.4454489479709783e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.84260533661933e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.4096441823560542e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.011340967052417e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.8247064249398646e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 4.5197955841738266e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.3449704293897768e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 8.548168317378491e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.3076234339661373e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 3.516501145198538e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 1.6300050069510433e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 5.547275481915938e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.1334898644940492e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.5608240861757807e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 6.891847151579953e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 6.127358238138622e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 8.742082676198479e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.1056102447716377e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.4649961059941036e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.0696593707496297e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.6189813715168924e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.317648470444135e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 2.3597420243950587e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 6.941103722056984e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.8830664970034412e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.6706652911453106e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.9883622474485425e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 3.9028739237194497e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 2.9982193950734e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.3884440764466486e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 2.2155187169212187e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.2759160859734067e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.3149199810424929e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 6.816513535896831e-10,
+            "extraP": 0,
+            "extraA": 3
+          }
+        ]
+      }
+    },
+    {
+      "n": 64,
+      "N": 4096,
+      "family": "smooth",
+      "cap": 262144,
+      "stats": {
+        "W": {
+          "stencils": 480,
+          "preconditioners": 372,
+          "passes": 3636,
+          "denseOps": 0,
+          "iterations": 372,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 0,
+          "fallbacks": 0,
+          "peakBytes": 0,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 4690,
+          "work": 13044
+        },
+        "D": {
+          "stencils": 635,
+          "preconditioners": 240,
+          "passes": 12994,
+          "denseOps": 97760,
+          "iterations": 240,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 28,
+          "fallbacks": 0,
+          "peakBytes": 262144,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 4636,
+          "work": 19412.8671875
+        },
+        "P": {
+          "stencils": 782,
+          "preconditioners": 434,
+          "passes": 5649,
+          "denseOps": 0,
+          "iterations": 434,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 262144,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 10,
+          "maxExtraPass": 69,
+          "maxRank": 3,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 5743,
+          "work": 16847
+        },
+        "L": {
+          "stencils": 698,
+          "preconditioners": 434,
+          "passes": 4749,
+          "denseOps": 1312,
+          "iterations": 434,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 262144,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 7,
+          "maxExtraPass": 36,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 5637,
+          "work": 15863.3203125
+        }
+      },
+      "maxres": 9.949990117926531e-10,
+      "maxdiff": 3.0343669100234487e-10,
+      "unique": true,
+      "rows": {
+        "W": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.4565940233940266e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.331470107624658e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6648967954496803e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.3320194493211168e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8407930571001984e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.685327423204618e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.085892275891422e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.2782325917268867e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6229280062054312e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.2231815672095456e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.351961141666904e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.5245778907279034e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.833400583022605e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.1027013660040853e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.4856625316662696e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.47452098842836e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.40937188759994e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.5763160609431928e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.2152813932653852e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.425039081811971e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.9536638577636318e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.5659109869583826e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.9490555097485934e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.2651769205093201e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.8400779298949497e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.7971842494299915e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.553899851094358e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.9215555638902057e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.434519785561188e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.841774190888795e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.5959857071632265e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.1235693669904852e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.0762935746894483e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.2182932429252495e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.465368895664584e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "D": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.4598117672961924e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.9340561969659533e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.7035970504942907e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.86332689817393e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.461929217488656e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.6557988748597213e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.956080236344144e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.656020033457138e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.588881917918428e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.164030014977219e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.1493595142694703e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.086158336101794e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.016134467783569e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.3615684445441015e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.866357243675649e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.473062327976968e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8239130697882874e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.0885540609780854e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.639170350163648e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.687762609528022e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.189726574303331e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.3947896310941704e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.694666428054061e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.755763152199645e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.355837700321228e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.1829927781937007e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.4917390935583903e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.899043493974124e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.10499805394269e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.949990117926531e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.209417942281925e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.393863176803708e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.1158888667633485e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.403133741735588e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 8.56024766066607e-11,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "P": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.4565940233940266e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.331470107624658e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6648967954496803e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.3320194493211168e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8407930571001984e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.685327423204618e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 2.085892275891422e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 1.2782325917268867e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 1.6229280062054312e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.2231815672095456e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 2.351961141666904e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.5245778907279034e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.833400583022605e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.1027013660040853e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.4856625316662696e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 9.47452098842836e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.40937188759994e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.5763160609431928e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.2152813932653852e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.425039081811971e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.9536638577636318e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.5659109869583826e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.9490555097485934e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.2651769205093201e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.8400779298949497e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.7971842494299915e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.553899851094358e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.9215555638902057e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.434519785561188e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.841774190888795e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.5959857071632265e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.1235693669904852e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.0762935746894483e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.2182932429252495e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.465368895664584e-10,
+            "extraP": 2,
+            "extraA": 10
+          }
+        ],
+        "L": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.4565940233940266e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.331470107624658e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6648967954496803e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.3320194493211168e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8407930571001984e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.685327423204618e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.085892275891422e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.2782325917268867e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.6229280062054312e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.2231815672095456e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.351961141666904e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.5245778907279034e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.833400583022605e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.1027013660040853e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.4856625316662696e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 9.47452098842836e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.40937188759994e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.5763160609431928e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.2152813932653852e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.425039081811971e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.9536638577636318e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.5659109869583826e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.9490555097485934e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.2651769205093201e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.8400779298949497e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.7971842494299915e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.553899851094358e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.9215555638902057e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.434519785561188e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.841774190888795e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.5959857071632265e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.1235693669904852e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.0762935746894483e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.2182932429252495e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.465368895664584e-10,
+            "extraP": 2,
+            "extraA": 7
+          }
+        ]
+      }
+    },
+    {
+      "n": 64,
+      "N": 4096,
+      "family": "perturbed",
+      "cap": 262144,
+      "stats": {
+        "W": {
+          "stencils": 479,
+          "preconditioners": 371,
+          "passes": 3627,
+          "denseOps": 0,
+          "iterations": 371,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 0,
+          "fallbacks": 0,
+          "peakBytes": 0,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 4618,
+          "work": 13010
+        },
+        "D": {
+          "stencils": 665,
+          "preconditioners": 270,
+          "passes": 14156,
+          "denseOps": 103872,
+          "iterations": 270,
+          "probes": 0,
+          "misses": 0,
+          "rejects": 0,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 0,
+          "evictions": 28,
+          "fallbacks": 0,
+          "peakBytes": 262144,
+          "maxExtraPrec": 0,
+          "maxExtraStencil": 0,
+          "maxExtraPass": 0,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 5167,
+          "work": 21326.359375
+        },
+        "P": {
+          "stencils": 765,
+          "preconditioners": 425,
+          "passes": 5548,
+          "denseOps": 0,
+          "iterations": 425,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 262144,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 10,
+          "maxExtraPass": 69,
+          "maxRank": 3,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 5685,
+          "work": 16513
+        },
+        "L": {
+          "stencils": 657,
+          "preconditioners": 413,
+          "passes": 4510,
+          "denseOps": 1312,
+          "iterations": 413,
+          "probes": 32,
+          "misses": 4,
+          "rejects": 32,
+          "hits": 0,
+          "specSuccess": 0,
+          "admissions": 2,
+          "evictions": 0,
+          "fallbacks": 36,
+          "peakBytes": 262144,
+          "maxExtraPrec": 2,
+          "maxExtraStencil": 7,
+          "maxExtraPass": 36,
+          "maxRank": 0,
+          "predictionHits": 0,
+          "rollbackError": 0,
+          "ms": 5262,
+          "work": 15079.3203125
+        }
+      },
+      "maxres": 9.656794604653555e-10,
+      "maxdiff": 2.7740146699256307e-10,
+      "unique": true,
+      "rows": {
+        "W": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.4286190003710727e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.381439845683578e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 7.105587842315421e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.339156168328263e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.858805443806251e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.7209310499833383e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.3720389828400674e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.278305695646355e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6535067927349503e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.2444243401006592e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.316608969778449e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.5374923397032083e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.436973156678072e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.0905205816985243e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.4781238320184113e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.073388047052178e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.889377906565642e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.4725427841733863e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.95701093252493e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.406536046727273e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.9537831914785077e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.5542316522992108e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.176001928231264e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.241189576098993e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.971421972981483e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.8063707742171919e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.537987263417951e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.908655593628853e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.683425886480621e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.849201782242748e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.4565429575593216e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.1271837028272976e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.1125124194155785e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.2240250006181298e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 6.672154373505317e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "D": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.7703130555478573e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.78812628010465e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.6130556404321415e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.142228171482429e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.354314607487369e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.2845397204725636e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.0333379333436682e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 5.232749347699295e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.863598519851441e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.49098535528863e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.321588363749692e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.353101062220093e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.6063863605716027e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.0136425977396906e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.8325481434997567e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.517906741307608e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 2.3285641649026257e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 2.1099848259641044e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.010906028532992e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.6330900534757485e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.763618454592898e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.760331706925371e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.8552445810582055e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 5.412933517411959e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 1.5685250859346624e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.9895474272259496e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 8.627491544186466e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.324518349022884e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 4.316230175490963e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 6.508548291286813e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 3.872452607135946e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.656794604653555e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 9.648647280636852e-11,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 7.812059817982362e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 9.40724282197747e-10,
+            "extraP": 0,
+            "extraA": 0
+          }
+        ],
+        "P": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.4286190003710727e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.381439845683578e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 7.105587842315421e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.339156168328263e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.858805443806251e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.7209310499833383e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 4.3720389828400674e-10,
+            "extraP": 0,
+            "extraA": 5
+          },
+          {
+            "key": 36,
+            "rr": 1.278305695646355e-10,
+            "extraP": 2,
+            "extraA": 8
+          },
+          {
+            "key": 0,
+            "rr": 1.6535067927349503e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.2444243401006592e-10,
+            "extraP": 2,
+            "extraA": 9
+          },
+          {
+            "key": 36,
+            "rr": 3.316608969778449e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.5374923397032083e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 5.436973156678072e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.0905205816985243e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.4781238320184113e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 9.073388047052178e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 5.889377906565642e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.4725427841733863e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.95701093252493e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.406536046727273e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 1.9537831914785077e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.5542316522992108e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.176001928231264e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.241189576098993e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 6.971421972981483e-10,
+            "extraP": 0,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.8063707742171919e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.537987263417951e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 1.908655593628853e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 3.683425886480621e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.849201782242748e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 2.4565429575593216e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.1271837028272976e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 0,
+            "rr": 3.1125124194155785e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 2.2240250006181298e-10,
+            "extraP": 2,
+            "extraA": 10
+          },
+          {
+            "key": 36,
+            "rr": 6.672154373505317e-10,
+            "extraP": 2,
+            "extraA": 10
+          }
+        ],
+        "L": [
+          {
+            "key": 0,
+            "rr": 1.1337698670738583e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 4.4286190003710727e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 1.381439845683578e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 0,
+            "rr": 7.105587842315421e-10,
+            "extraP": 2,
+            "extraA": 6
+          },
+          {
+            "key": 36,
+            "rr": 1.339156168328263e-10,
+            "extraP": 0,
+            "extraA": 0
+          },
+          {
+            "key": 36,
+            "rr": 3.858805443806251e-10,
+            "extraP": 0,
+            "extraA": 2
+          },
+          {
+            "key": 0,
+            "rr": 1.7209310499833383e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 4.3720389828400674e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.278305695646355e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.6535067927349503e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.2444243401006592e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 3.316608969778449e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 1.5374923397032083e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 5.436973156678072e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.0905205816985243e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.4781238320184113e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 9.073388047052178e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 5.889377906565642e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 1.4725427841733863e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.95701093252493e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.406536046727273e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 1.9537831914785077e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.5542316522992108e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.176001928231264e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 2.241189576098993e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 6.971421972981483e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 1.8063707742171919e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.537987263417951e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 1.908655593628853e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 3.683425886480621e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 0,
+            "rr": 2.849201782242748e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 2.4565429575593216e-10,
+            "extraP": 0,
+            "extraA": 3
+          },
+          {
+            "key": 36,
+            "rr": 2.1271837028272976e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 0,
+            "rr": 3.1125124194155785e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 2.2240250006181298e-10,
+            "extraP": 2,
+            "extraA": 7
+          },
+          {
+            "key": 36,
+            "rr": 6.672154373505317e-10,
+            "extraP": 0,
+            "extraA": 3
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "unique": true,
+    "residual": true,
+    "discrepancy": true,
+    "cap": true,
+    "overhead": true,
+    "rollback": true,
+    "smoothEfficiency": false,
+    "generalization": false,
+    "perturbedOverhead": false
+  }
+}
