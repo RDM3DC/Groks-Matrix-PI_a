@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "g": 0.1,
+      "c": 0,
+      "concurrence": 0.24868988716485477,
+      "cutoffDifference": 0,
+      "stepDifference": 1.6653345369377348e-15,
+      "finestEntryError": 1.3877787807814457e-15,
+      "finestNormError": 5.551115123125783e-15,
+      "finestReturnLeak": 3.979246555044106e-30
+    },
+    {
+      "g": 0.1,
+      "c": 0.010000000000000002,
+      "concurrence": 0,
+      "cutoffDifference": 0,
+      "stepDifference": 3.247402347028583e-15,
+      "finestEntryError": 3.497202527569243e-15,
+      "finestNormError": 1.3988810110276972e-14,
+      "finestReturnLeak": 1.0382511805922689e-29
+    },
+    {
+      "g": 0.25,
+      "c": 0,
+      "concurrence": 1,
+      "cutoffDifference": 2.9386092218903125e-14,
+      "stepDifference": 3.974763119398306e-15,
+      "finestEntryError": 7.051209114805145e-16,
+      "finestNormError": 1.7763568394002505e-15,
+      "finestReturnLeak": 2.4428354451723854e-28
+    },
+    {
+      "g": 0.25,
+      "c": 0.0625,
+      "concurrence": 0,
+      "cutoffDifference": 2.93447917345534e-14,
+      "stepDifference": 6.413912713776087e-15,
+      "finestEntryError": 1.0824674490095276e-15,
+      "finestNormError": 1.3322676295501878e-15,
+      "finestReturnLeak": 4.630929177088615e-28
+    },
+    {
+      "g": 0.4,
+      "c": 0,
+      "concurrence": 0.7705132427757895,
+      "cutoffDifference": 1.8996770095685415e-8,
+      "stepDifference": 1.9590265931683747e-14,
+      "finestEntryError": 1.7129935385950504e-15,
+      "finestNormError": 3.3306690738754696e-15,
+      "finestReturnLeak": 1.1088567461131655e-26
+    },
+    {
+      "g": 0.4,
+      "c": 0.16000000000000003,
+      "concurrence": 0,
+      "cutoffDifference": 1.8996770799170852e-8,
+      "stepDifference": 6.487282346087841e-14,
+      "finestEntryError": 3.947550304792881e-15,
+      "finestNormError": 7.66053886991358e-15,
+      "finestReturnLeak": 2.5052130122577092e-26
+    }
+  ],
+  "maxError": 1.899674886006262e-8,
+  "maxNorm": 1.3988810110276972e-14,
+  "maxCutoff": 1.8996770799170852e-8,
+  "maxStep": 6.487282346087841e-14,
+  "maxReturnLeak": 4.537392441882967e-9,
+  "maxThermalClosure": 0,
+  "maxClassicalPlusDirect": 5.721958498152797e-17,
+  "squareError": 8.881784197001252e-16,
+  "negativeEnergies": [
+    {
+      "p": 1,
+      "energy": -0.0625
+    },
+    {
+      "p": 2,
+      "energy": -1
+    },
+    {
+      "p": 4,
+      "energy": -16
+    },
+    {
+      "p": 8,
+      "energy": -256
+    },
+    {
+      "p": 16,
+      "energy": -4096
+    }
+  ],
+  "checks": {
+    "entry": true,
+    "norm": true,
+    "cutoff": true,
+    "step": true,
+    "closure": true,
+    "concurrence": true,
+    "thermalClosure": true,
+    "matchedReduced": true,
+    "energy": true,
+    "negativeScaling": true
+  }
+}
