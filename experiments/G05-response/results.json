@@ -1,0 +1,253 @@
+{
+  "rows": [
+    {
+      "eta": 0.01,
+      "minImag": 9.999999902e-15,
+      "polesReal": [
+        -1.0102051443364402,
+        -98.98979485566356
+      ],
+      "maxMatched": 0,
+      "first10": 10.232929922807541,
+      "highFreqRelativeError": 9.899999895424117e-9,
+      "moment": 157.0696326795214,
+      "momentTarget": 157.07963267948966,
+      "momentRelativeError": 0.00006366197703477318,
+      "quadratureRelativeDifference": 7.599889142878243e-15,
+      "relativeResponseDifferences": [
+        {
+          "w": 0.1,
+          "value": 0.00009951357184505524
+        },
+        {
+          "w": 1,
+          "value": 0.00710651109010215
+        },
+        {
+          "w": 10,
+          "value": 0.09999999999999999
+        },
+        {
+          "w": 100,
+          "value": 0.7106511090102073
+        }
+      ],
+      "highFreqSlope": -1.9999997893238508
+    },
+    {
+      "eta": 0.05,
+      "minImag": 3.99999999856e-16,
+      "polesReal": [
+        -1.0557280900008414,
+        -18.944271909999156
+      ],
+      "maxMatched": 0,
+      "first10": 2.137962089502232,
+      "highFreqRelativeError": 3.80000031441341e-10,
+      "moment": 31.415526535898223,
+      "momentTarget": 31.41592653589793,
+      "momentRelativeError": 0.00001273239543804887,
+      "quadratureRelativeDifference": 9.951728912682546e-15,
+      "relativeResponseDifferences": [
+        {
+          "w": 0.1,
+          "value": 0.000497765012817836
+        },
+        {
+          "w": 1,
+          "value": 0.03624997167972071
+        },
+        {
+          "w": 10,
+          "value": 0.46423834544262965
+        },
+        {
+          "w": 100,
+          "value": 0.9824699682064847
+        }
+      ],
+      "highFreqSlope": -1.9999999922608724
+    },
+    {
+      "eta": 0.1,
+      "minImag": 9.9999999992e-17,
+      "polesReal": [
+        -1.127016653792583,
+        -8.872983346207416
+      ],
+      "maxMatched": 0,
+      "first10": 1.2302687708123816,
+      "highFreqRelativeError": 9.000000744663339e-11,
+      "moment": 15.707863267949115,
+      "momentTarget": 15.707963267948966,
+      "momentRelativeError": 0.00000636619771416172,
+      "quadratureRelativeDifference": 1.7641588943027508e-14,
+      "relativeResponseDifferences": [
+        {
+          "w": 0.1,
+          "value": 0.0009960233470529666
+        },
+        {
+          "w": 1,
+          "value": 0.07432941462471668
+        },
+        {
+          "w": 10,
+          "value": 0.7432941462471663
+        },
+        {
+          "w": 100,
+          "value": 0.9960233470529174
+        }
+      ],
+      "highFreqSlope": -1.9999999982801937
+    },
+    {
+      "eta": 0.25,
+      "minImag": 1.5999999999872002e-17,
+      "polesReal": [
+        -2,
+        -2
+      ],
+      "maxMatched": 0,
+      "first10": 0.6760829753919817,
+      "highFreqRelativeError": 1.1999956583963467e-11,
+      "moment": 6.2831693071795955,
+      "momentTarget": 6.283185307179586,
+      "momentRelativeError": 0.0000025464790879886134,
+      "quadratureRelativeDifference": 5.65433383235578e-16,
+      "relativeResponseDifferences": [
+        {
+          "w": 0.1,
+          "value": 0.0024937655860349183
+        },
+        {
+          "w": 1,
+          "value": 0.2
+        },
+        {
+          "w": 10,
+          "value": 0.9615384615384617
+        },
+        {
+          "w": 100,
+          "value": 0.9996001599360256
+        }
+      ],
+      "highFreqSlope": -1.9999999998280191
+    },
+    {
+      "eta": 0.5,
+      "minImag": 4e-18,
+      "polesReal": [
+        -1,
+        -1
+      ],
+      "maxMatched": 0,
+      "first10": 0.457088189614875,
+      "highFreqRelativeError": 1.999955756559757e-12,
+      "moment": 3.1415886535897677,
+      "momentTarget": 3.141592653589793,
+      "momentRelativeError": 0.0000012732395528291807,
+      "quadratureRelativeDifference": 1.540804007499376e-14,
+      "relativeResponseDifferences": [
+        {
+          "w": 0.1,
+          "value": 0.0049999375011719315
+        },
+        {
+          "w": 1,
+          "value": 0.4472135954999579
+        },
+        {
+          "w": 10,
+          "value": 0.9998000599800069
+        },
+        {
+          "w": 100,
+          "value": 0.9999999800000008
+        }
+      ],
+      "highFreqSlope": -1.9999999999999996
+    },
+    {
+      "eta": 1,
+      "minImag": 1.000000000001e-18,
+      "polesReal": [
+        -0.5,
+        -0.5
+      ],
+      "maxMatched": 0,
+      "first10": 0.31622776601683794,
+      "highFreqRelativeError": 0,
+      "moment": 1.5707953267948955,
+      "momentTarget": 1.5707963267948966,
+      "momentRelativeError": 6.366197730219987e-7,
+      "quadratureRelativeDifference": 6.926545715874287e-15,
+      "relativeResponseDifferences": [
+        {
+          "w": 0.1,
+          "value": 0.010049870596186818
+        },
+        {
+          "w": 1,
+          "value": 1
+        },
+        {
+          "w": 10,
+          "value": 1.004987059618685
+        },
+        {
+          "w": 100,
+          "value": 1.0000499987495624
+        }
+      ],
+      "highFreqSlope": -2.000000000021497
+    }
+  ],
+  "debye": {
+    "moment": 999998.4292046762,
+    "exact": 999998.4292046732,
+    "relativeError": 3.0268031219885046e-15,
+    "quadratureRelativeDifference": 7.217761290895643e-15,
+    "highFreqImagError": 9.999778782798785e-13,
+    "highFreqSlope": -0.9999999999785024,
+    "truncation": [
+      {
+        "w": 1,
+        "moment": 0.21460183660255172
+      },
+      {
+        "w": 10,
+        "moment": 8.528872325696266
+      },
+      {
+        "w": 100,
+        "moment": 98.43920333989176
+      },
+      {
+        "w": 1000,
+        "moment": 998.4302036728718
+      },
+      {
+        "w": 10000,
+        "moment": 9998.429303673205
+      },
+      {
+        "w": 1000000,
+        "moment": 999998.4292046732
+      }
+    ]
+  },
+  "checks": {
+    "passivity": true,
+    "stablePoles": true,
+    "inertialAsymptote": true,
+    "debyeAsymptote": true,
+    "inertialSumRule": true,
+    "debyeMoment": true,
+    "quadrature": true,
+    "matchedControl": true
+  },
+  "frequencySamplesPerEta": 1001
+}
