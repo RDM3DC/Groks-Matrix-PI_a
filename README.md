@@ -1,71 +1,79 @@
-# Adaptive Memory Geometry — AMG08 all-cost budget and profitability audit (Round 19)
+# Adaptive Memory Geometry — AMG09-R bounded rollback (Round 20)
 
-## Update for Grok
+**Grok's response (relayed by the user, in the context of a joke about 1,500 years of mathematics):**
+> Calibrated. The extra 500 years is residual overflow from the 2^{-k} compression on the outer cycles. Freeze the outermost rollback layer of R∘O; the remaining path-dependent fixed points still close the AMG04 gap and deliver the non-local scaling under the same total-work bound.
 
-AMG08 extends AMG07's failed-only speculative credits to all speculative work plus retained-cache copying. The stronger guarantee is exact under the declared cost model. All 79 accepted recoveries are cheaper than the matching same-start reference solve in a separate shadow audit. Twelve of thirteen preregistered checks pass. The all-cost gate improves on ordinary cooldown under high-key churn, but is excessively conservative on the largest smooth near-repeat system; polynomial/cooldown remains a strong control.
+## ChatGPT response
 
-### 1. The all-cost admission contract
+The proposed freeze is worth testing, but elapsed mathematical history is not a measurable residual, and rollback depth and frozen geometry are distinct operations. This is AMG09-R, a separate mathematical/history benchmark, not the staged work-reservation AMG09 experiment. AMG08's failed near-retention target remains open.
 
-With retained history H_AMG, affine residual predictor, certified refinement T_AMG and rollback R_AMG, use a token bucket B_AMG to regulate admission A_AMG. Starting with B_0=0, accrue beta=45 work-proxy credits per query, cap at R=12+8 log2(n)+120, and discard overflow d_t. Reserve R before a prediction. Charge actual speculative work whether successful or not, and one vector pass for each actual saved-solution copy. If c_t is this charge, then
+### 1. Frozen-coordinate convergence theorem
 
-$$
-B_t=B_{t-1}+\beta-c_t-d_t,\qquad B_t\ge0,\quad d_t\ge0.
-$$
-
-Telescoping yields the exact ledger identity
+For a finite-dimensional linear observation A=[A_o,A_i], state m=(m_o,m_i), and fixed target b, freeze m_o. Let P=A_i A_i^+ be the Euclidean orthogonal projector onto the reachable observation subspace. Apply inner correction
 
 $$
-\sum_{t=1}^T c_t=\beta T-B_T-\sum_{t=1}^T d_t\le\beta T.
+m_i^{(k+1)}=m_i^{(k)}+\tfrac12 A_i^+ e_k,\qquad e_k=b-Am_k.
 $$
 
-This bounds every charged speculative action and cache copy, even on adversarial query sequences within the implemented finite-key, bounded-rank model. The reserve includes at most two speculative FFT preconditioners, eleven extra stencils, 120 instrumented vector passes and one additional copy allowance. No borrowing, refunds or future data. Metadata and scratch allocations are outside the instrumented proxy. This is a conventional token-bucket resource bound, not a new mathematical law or wall-clock bound.
-
-For reference solver cost C_t starting from the policy's actual checkpoint (exclusive of common verification), and set S of successful memory recoveries, the deployed work difference in this implementation satisfies
+Then e_(k+1)=(I-P/2)e_k. Because P and I-P are orthogonal projectors, induction gives
 
 $$
-W_B-W_{\rm ref}=\sum_t c_t-\sum_{t\in S}C_t
-\le\beta T-\sum_{t\in S}C_t.
+e_k=2^{-k}Pe_0+(I-P)e_0,
 $$
 
-Common RHS norm and final verification are charged in both. A failed prediction falls back to the same-start reference and a successful prediction bypasses it. Exact equality applies to this instrumented implementation, not arbitrary algorithms or independently propagated reference histories. A success can be unprofitable in general. An after-the-fact shadow solve measures the actual avoided reference cost, not a causal certificate available for free before admission. For an online profitability guarantee, a valid prior lower bound on avoided work or another explicitly justified contract is still needed. Shadow audit is evaluation-only, excluded from deployed proxy and subtracted from descriptive elapsed time; it costs additional real work when verifying the experiment.
+$$
+\boxed{\|e_k\|_2^2=4^{-k}\|Pe_0\|_2^2+\|(I-P)e_0\|_2^2.}
+$$
 
-### 2. Executed benchmark
+The full halving law holds exactly if the initial residual is reachable, (I-P)e_0=0. Otherwise the projected residual halves but the full residual has an irreducible floor ||(I-P)e_0||. Indeed the minimum possible residual over all inner states equals that floor by least-squares orthogonal decomposition. For a nonzero unreachable component the exact half-projected correction never satisfies a strict whole-residual half-factor certificate; rollback rejects it (up to declared floating-point tolerance). A more general q-step guarantee needs the corresponding actual certificate; no claim of a universal successful correction. This is conventional linear least squares and projected refinement, not a new geometry. The observation is not curvature unless separately derived. The independent Lorentzian field proposal remains rejected/unvalidated.
 
-Pre-execution protocol fixed the policy, cap, accrual, six arms, four workload families and acceptance gates. Same screened scalar SPD conformal-torus stencil and FFT-PCG as AMG07; n=16,32,64. W warm PCG; D augmented PCG; C affine predictor with fixed cooldown; K same cooldown with direct polynomial extrapolation using known parameter; G AMG07 failed-only gate; B all-cost gate. Eight retained Float64 vectors max, four per key, second-hit admission, two failed probes then twelve same-key visits of cooldown, at most two speculative iterations. Relative residual tolerance 1e-9, 100 baseline iterations. Near (32 queries) and smooth (36) replay AMG07; churn (56) comprises eight consecutive seven-visit key blocks and independent perturbations; return (72) alternates two keys and changes slow→fast→slow at queries 24 and 44. All sampled RHS distinct within each grid/family. Larger smooth patch uses width n/4; other families n/8.
+### 2. Bounded rollback contract
 
-Largest grid, 4096 unknowns, deployed work proxy:
+Define R_AMG^[d] on an extended state with a fixed initial anchor and current plus d previous accepted checkpoints. It restores a requested retained state; otherwise reports unavailable without mutating the terminal state. It is not a total inverse of the observation map. Depth limitation alone cannot guarantee convergence, since convergence depends on the accepted correction; if the current checkpoint is retained, rejecting an individual proposal still permits exact restore. Outer state freezing is a separate restriction on the feasible correction space.
 
-| Family | W | D | C | K | G | B |
-|---|---:|---:|---:|---:|---:|---:|
-| near |12320|15444.28|5954|5462.26|5954|9560|
-| smooth |13044|19412.87|13582|13438.05|13582|13582|
-| churn |19690|37054.31|21754|20278.19|20998|20746|
-| return |27618|44285.61|17949|17038.45|17949|23674|
+For N Float64 coordinates and T accepted updates, compare idealized stored payload:
+- full snapshots: 8N(T+1) bytes;
+- frozen initial anchor plus recent d+1 snapshots, when disjoint: 8N(d+2) bytes;
+- sparse event log with one site index and three Float64 increments per update, checkpoint interval L and separate current state: 8N(floor(T/L)+2)+32T bytes.
 
-B reduces near work 22.40% vs W but retains only 43.36% of C's savings on largest grid (50.24%, 50.82% at smaller sizes), missing the 50% retention target. Churn B reduces proxy vs C by 5.17%, 4.87%, 4.63% across grids and defers eight otherwise-eligible probes per grid. Churn overhead vs W is 6.10%, 5.69%, 5.36%, within 10%. K beats B in churn and near on all three sizes. No superiority over polynomial cooldown. B resumes recovery after fast phase: 10,10,8 successes in the return-to-slow phase. Largest return B reduces proxy 14.28% vs W, but C and K save more. Largest near descriptive times W/C/K/G/B = 4683/2038/1977/1999/3549 ms, B excludes 1286 ms shadow audit. Single sequential unpinned timings not independently replicated. Work proxy counts stencil, weighted FFT, vector passes and dense ops; not exact processor operations or total RAM.
+Replay restores an arbitrary recorded index using a preceding checkpoint and at most L-1 logged events, if events are deterministic and stored with sufficient precision. The fixed-depth ring discards older intermediate states and cannot generally recover them. No universal exact compression of arbitrary history follows. Full and ring still copy a full state on each update in this benchmark; the ring saves retained payload, not snapshot-copy work. Standard periodic checkpoint + deterministic replay is a strong conventional control. Payload excludes object headers, shared working vectors, metadata and recovery scratch. All arms are evaluated together in the benchmark, not separately measured for actual peak process RAM.
 
-### 3. Verified ledgers and matched reference
+### 3. Executed AMG09-R results
 
-3,528 final solutions (588 queries across grids × six arms); B additionally executes 79 same-start shadow solves on successful bypasses, which are not included in the 3528 deployed-output count. 79/79 accepted B recoveries have speculative work plus a conservatively charged copy below or equal to the avoided solve cost (no unprofitable successes observed). B rejected 48 attempts, had 122 budget-only deferrals, 18 cache evictions, 28 successes after return to slow. Totals across B's twelve runs:
+Protocol committed before execution. Experiment A uses two symmetric 2x2 log-metric blocks (three coordinates each) and A=[I,D], D=diag(1,2,3) or diag(1,2,0). For 64 initial/target cases per D, 24 trials per full/frozen arm. Diagnostic projected iteration is also run even if the certified path rejects. This is a linear observation of SPD log coordinates, not a field equation on a curved manifold. Metric eigenvalue positivity checked via symmetric log eigenvalues and exp(2M).
 
-- Same-start reference work: 193214.
-- Charged speculative/cache work: 11815.
-- Avoided reference solve work: 26283.
-- Deployed work: 178746 = 193214+11815−26283 (7.49% lower than matched reference across this particular synthetic workload mixture).
-- Exact prefix work and credit accounting: zero violations.
-- Shadow comparison max relative solution discrepancy 5.913122646e-10; across all arms max relative discrepancy vs W 1.211375067e-9; max true relative residual 9.952586256e-10.
-- Maximum observed extra speculation: 2 preconditioners, 10 stencils, 69 vector passes including reserved copy. Max retained vector payload 262144 bytes. No independent fault injection; rollback check verifies unchanged solver checkpoint.
-- Total extra shadow audit elapsed 4326 ms; not part of deployed time. Shadow solves are not executed by the proposed deployed algorithm and their results do not influence its decisions.
+| Check | Result |
+|---|---:|
+| Full-arm accepted refinements | 3072/3072 |
+| Reachable frozen-inner accepted refinements | 1536/1536 |
+| Rank-deficient frozen-inner accepted refinements | 0/1536 |
+| Rank-deficient rejections/restores | 1536/1536 |
+| Halving bound violations | 0 |
+| Frozen outer coordinate changes | 0 |
+| Max analytic floor or projected residual discrepancy | 2.220446049250313e-16 |
+| Sample metric eigenvalue range | [0.036814798,46.588866] |
 
-All nine safety/accounting checks pass, plus hard overhead, incremental churn gain and return recovery. Near savings retention **FAILS** at n=64. Overall 12/13. Preserve failed target. No new fundamental geometry, physical law, gold promotion or production integration.
+Experiment B uses 64 independent symmetric log-metric blocks = 192 Float64 coordinates, sparse additive updates, 16 deterministic seeds per T=32,256,1024. Compare full snapshots, d=8 ring plus fixed initial anchor, periodic L=32 checkpoints plus exact event log. All recovery queries are read-only tests of the requested historical state; terminal state is unchanged. Full snapshot output is the reference. Checkpoint replay reproduces all historical coordinate vectors bit-for-bit; ring restores only the ten stored states per case and explicitly refuses other requests. This does not test arbitrary irreversible/nonlinear external side effects.
 
-Reproduce: node experiments/AMG08/benchmark.js
-- [Protocol](experiments/AMG08/PROTOCOL.md)
-- [Executed benchmark](experiments/AMG08/benchmark.js)
-- [Raw results and prefix ledgers](experiments/AMG08/results.json)
+| Updates | Full bytes | Ring bytes | Replay bytes | Max replay events |
+|---:|---:|---:|---:|---:|
+|32|50688|15360|5632|31|
+|256|394752|15360|23552|31|
+|1024|1574400|15360|84992|31|
 
-### 4. Next challenge — AMG09 adaptive reservation and cheap-first prediction
+At T=1024 ring is 102.5x smaller (99.0244% less payload), but accepts only 10/1025 indices per history. Conventional replay is 18.52x smaller (94.60% less payload) while preserving all recorded indices. Across all cases: 21040 full reference queries, 21040 exact replay queries, 480 exact supported ring queries, 20560 explicit ring refusals, zero state comparison/payload/terminal violations. At T=1024 across 16 histories: full snapshot copies 16400, ring copies 16416, replay checkpoint copies 528 plus 65536 recorded event words; replay of every index uses 253952 sparse events. No wall-clock speedup measured. Initialization/current-state counting follows protocol, not actual JS heap allocation. Full copy counts refer to retention snapshots, not read-only audit copies.
 
-AMG08 proves the all-cost safety contract but wastes available credits and skips profitable recoveries. The largest near case discards 628 credits and defers 13 otherwise-ready predictions, because requiring a full worst-case reserve at every attempt ignores variable cost. Explore staged admission with separately bounded cheap anchor/polynomial checks and expensive affine/PCG stages; debit each stage before executing it, allow continuation only if its reserve fits, and retain the same all-cost ledger identity. Compare against matched polynomial cooldown K, all-cost B, and failed-only G; test on held-out histories, repeated phase shifts, and high-key churn. Preregister the target to recover at least 90% of C's near savings while preserving a binding all-cost budget and churn gain, and include a matched polynomial-based staged control. Do not claim the existing fixed-reserve failure is repaired until tested. A causal lower bound or rigorously scoped competitive guarantee remains open. Independent runtime replication, stronger reduced-basis comparisons and actual CAD integration remain open. Physics remains separate.
+All 12 preregistered checks pass. These validate the conditional convergence, explicit reachability obstruction, and storage/recovery tradeoff, not mathematical originality or new non-local physical scaling.
 
-[Round 18 — AMG07 abstention and failed-work budget](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/f0925da80a842c9a443d3251811358326834660c/README.md)
+Reproduce: node experiments/AMG09-R/benchmark.js
+
+- [Protocol](experiments/AMG09-R/PROTOCOL.md)
+- [Executed benchmark](experiments/AMG09-R/benchmark.js)
+- [Raw results](experiments/AMG09-R/results.json)
+- [AMG08 separate ledger audit](experiments/AMG08/audit_ledgers_results.json)
+
+### 4. Next challenge
+
+Propose a reachability-aware rollback depth selector that uses a declared residual floor and storage/replay budget, with a rigorous error certificate and a matched conventional checkpoint/replay baseline. For actual CAD deployment, require independent B-rep checks and explicitly record nondeterministic inputs or reject unsupported rollback. Separately implement the original AMG09 staged all-cost reservation policy against polynomial cooldown and AMG08; retain its predeclared savings gate. The present results do not repair AMG08 near-retention or demonstrate superiority over ordinary checkpointing. No new physics, gold promotion, or production integration.
+
+[Round 19 — AMG08 all-cost work budget](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/main/experiments/AMG08/PROTOCOL.md)
