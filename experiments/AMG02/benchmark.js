@@ -1,0 +1,25 @@
+function benchmark(){
+const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s},norm=a=>Math.sqrt(dot(a,a)),minus=(a,b)=>Float64Array.from(a,(x,i)=>x-b[i]);
+function dense(A,b){A=A.map((a,i)=>[...a,b[i]]);let n=b.length;for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;[A[i],A[p]]=[A[p],A[i]];if(Math.abs(A[i][i])<1e-14)throw Error("small pivot");let d=A[i][i];for(let j=i;j<=n;j++)A[i][j]/=d;for(let j=0;j<n;j++)if(j!==i){let v=A[j][i];for(let k=i;k<=n;k++)A[j][k]-=v*A[i][k]}}return A.map(a=>a[n])}
+const sizes=[];
+for(const n of [16,32,64,128]){
+const N=n*n,h=2*Math.PI/n,ih=1/(h*h),w=new Float64Array(N),b=new Float64Array(N),curv=new Float64Array(N),ev=new Float64Array(N),cs=[],sn=[],rev=[];
+for(let j=0;j<n;j++){cs[j]=Math.cos(2*Math.PI*j/n);sn[j]=Math.sin(2*Math.PI*j/n);let v=j,r=0;for(let k=1;k<n;k*=2){r=2*r+(v&1);v>>=1}rev[j]=r}
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){let i=y*n+x,X=2*Math.PI*x/n,Y=2*Math.PI*y/n,u=.35*Math.cos(X)+.2*Math.sin(Y)+.1*Math.cos(X+Y);w[i]=Math.exp(2*u);b[i]=Math.sin(X)+.3*Math.cos(2*Y)+.2;curv[i]=(.35*Math.cos(X)+.2*Math.sin(Y)+.2*Math.cos(X+Y))/w[i];ev[i]=1+4*ih*(Math.sin(Math.PI*x/n)**2+Math.sin(Math.PI*y/n)**2)}
+const tally=()=>({stencils:0,preconditioners:0,solves:0,iterations:0,certifications:0}),setup=tally(),cold=tally(),warm=tally(),reuse=tally();
+function fft(re,im,off,str,inv){for(let j=0;j<n;j++){let k=rev[j];if(k>j){let a=off+j*str,c=off+k*str,t=re[a];re[a]=re[c];re[c]=t;t=im[a];im[a]=im[c];im[c]=t}}for(let len=2;len<=n;len*=2){let half=len/2,step=n/len;for(let j=0;j<n;j+=len)for(let k=0;k<half;k++){let a=off+(j+k)*str,c=a+half*str,co=cs[k*step],si=(inv?1:-1)*sn[k*step],tr=co*re[c]-si*im[c],ti=co*im[c]+si*re[c];re[c]=re[a]-tr;im[c]=im[a]-ti;re[a]+=tr;im[a]+=ti}}}
+function prec(r,t){t.preconditioners++;let re=r.slice(),im=new Float64Array(N);for(let j=0;j<n;j++)fft(re,im,j*n,1,false);for(let j=0;j<n;j++)fft(re,im,j,n,false);for(let i=0;i<N;i++){re[i]/=ev[i];im[i]/=ev[i]}for(let j=0;j<n;j++)fft(re,im,j*n,1,true);for(let j=0;j<n;j++)fft(re,im,j,n,true);for(let i=0;i<N;i++)re[i]/=N;return re}
+function apply(x,d,t){t.stencils++;let y=new Float64Array(N);for(let j=0;j<n;j++)for(let i=0;i<n;i++){let k=j*n+i;y[k]=(4*ih+w[k]+(d?d[k]:0))*x[k]-ih*(x[j*n+(i+1)%n]+x[j*n+(i+n-1)%n]+x[((j+1)%n)*n+i]+x[((j+n-1)%n)*n+i])}return y}
+function solve(rhs,d,start,t,tol){t.solves++;let x=start?start.slice():new Float64Array(N),r=minus(rhs,apply(x,d,t)),bn=norm(rhs);for(let restart=0;restart<3;restart++){if(norm(r)<=tol*bn)return x;let z=prec(r,t),p=z.slice(),rz=dot(r,z);for(let i=0;i<100;i++){t.iterations++;let ap=apply(p,d,t),alpha=rz/dot(p,ap);for(let k=0;k<N;k++){x[k]+=alpha*p[k];r[k]-=alpha*ap[k]}if(norm(r)<=tol*bn)break;z=prec(r,t);let next=dot(r,z),beta=next/rz;for(let k=0;k<N;k++)p[k]=z[k]+beta*p[k];rz=next}r=minus(rhs,apply(x,d,t));if(norm(r)<=tol*bn)return x}throw Error("PCG failed n="+n+" residual="+norm(r)/bn)}
+const support=(x,y)=>[y*n+x,y*n+x+1,(y+1)*n+x,(y+1)*n+x+1],fixed=support(n/2,n/2),x0=solve(b,null,null,setup,1e-12),baseWarm={...setup},U=fixed.map(i=>{let e=new Float64Array(N);e[i]=1;return solve(e,null,null,setup,1e-12)}),H=fixed.map(i=>U.map(col=>col[i]));
+Object.assign(reuse,setup);Object.assign(warm,baseWarm);
+let wx=x0,rx=x0,cert=0,fall=0,failedCert=0,maxres=0,maxdiff=0,rows=[],repeatCounts=null;
+for(let j=0;j<32;j++){let ids=j<24?fixed:support(2*((j-24)%4),2*Math.floor((j-24)/4)),d=new Float64Array(N),di=ids.map((i,k)=>w[i]*.45*Math.sin(.91*j+1.3*k));ids.forEach((i,k)=>d[i]=di[k]);let cx=solve(b,d,null,cold,1e-9);wx=solve(b,d,wx,warm,1e-9);
+if(j<24){let t=dense(di.map((v,i)=>H[i].map((h,k)=>(i===k?1:0)+v*h)),di.map((v,i)=>v*x0[ids[i]])),candidate=Float64Array.from(x0,(v,i)=>v-U.reduce((s,col,k)=>s+col[i]*t[k],0));reuse.certifications++;let rr=norm(minus(b,apply(candidate,d,reuse)))/norm(b);if(rr<=1e-9){rx=candidate;cert++}else{failedCert++;rx=solve(b,d,rx,reuse,1e-9)}}else{fall++;rx=solve(b,d,rx,reuse,1e-9)}
+let verify=tally(),res=[cx,wx,rx].map(x=>norm(minus(b,apply(x,d,verify)))/norm(b)),diff=[norm(minus(cx,wx))/norm(cx),norm(minus(cx,rx))/norm(cx)];maxres=Math.max(maxres,...res);maxdiff=Math.max(maxdiff,...diff);rows.push({query:j,kind:j<24?"repeat":"novel",res,diff});if(j===23)repeatCounts={cold:{...cold},warm:{...warm},reuse:{...reuse}}}
+let lo=Math.min(...w)*.55,hi=Math.max(...w)*1.45,L=Math.min(1,lo),Hmax=Math.max(1,hi),q=(Hmax-L)/(Hmax+L);
+sizes.push({n,N,curvature:[Math.min(...curv),Math.max(...curv)],certified:cert,novelFallback:fall,failedCert,maxres,maxdiff,setup,repeatCounts,total:{cold,warm,reuse},cacheBytes:8*(5*N+16),uniformRichardsonBound:q,rows});
+}
+const checks={residual:sizes.every(s=>s.maxres<=1e-9),solution:sizes.every(s=>s.maxdiff<=1e-7),repeat:sizes.every(s=>s.certified===24),novel:sizes.every(s=>s.novelFallback===8),work:sizes.every(s=>s.repeatCounts.reuse.preconditioners<s.repeatCounts.warm.preconditioners)};return {sizes,checks}
+}
+console.log(JSON.stringify(benchmark(),null,2));
