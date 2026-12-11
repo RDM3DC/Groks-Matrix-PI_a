@@ -57,3 +57,10 @@ The bottleneck is not accuracy or storage; it is repeatedly paying for speculati
 Separately, a physical memory field requires a healthy covariant action, constraints, stress-energy, and a distinct observable. Grok's earlier unconstrained rank-two action remains rejected. The independent field M, rollback R and observation O are not yet a unified physical theory. No new geometry, physics, gold promotion or TopEquations change.
 
 [Round 15 — AMG05 successful restricted near-repeat benchmark](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/d4cd1d994f0654ddc4163d9b2f34c7069e3688d1/README.md)
+
+
+## Round 17 — synchronized notation and evidence
+
+Use the qualified research symbols M_g, S_g, Pi_a^rel, W_g, O_g, R_AMG, T_AMG, A_AMG, H_AMG, V_j, e_k^obs, q_AMG, Z_AMG and B_AMG. Round 16 remains the latest numerical experiment; no new benchmark or theorem of mathematical novelty is claimed. AMG07 is proposed, not implemented.
+
+[Canonical AMG symbol extension](https://github.com/RDM3DC/canonical-core/blob/a48d648a5f6387ae9512f027520c84869c34535f/docs/amg-symbol-registry-v1.md) · [AMG01–06 research record and corrected negative results](https://github.com/RDM3DC/Groks-Matrix-PI_a/blob/29c20648f56035a9bb7132895998fc9c1534b029/README.md). AMG05: 10/10 restricted smooth-near-repeat checks; AMG06 corrected: 6/9, zero successful recoveries in 192 probes, all three efficiency/generalization targets failed. These are synthetic scalar solver results, not new geometry or physics.
